@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوبا للمحاسبة والبرامج المحاسبية | Couba for Accounting</title>
+    <!-- خطوط Google Fonts: Cairo للعربية و Inter للأرقام والإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                        num: ['Inter', 'Cairo', 'sans-serif']
+                    },
+                    colors: {
+                        couba: {
+                            navy: '#0F172A',
+                            dark: '#1E293B',
+                            emerald: '#059669',
+                            emeraldLight: '#10B981',
+                            gold: '#F59E0B',
+                            bg: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+        /* نمط الخلفية الهندسية للقسم الترحيبي */
+        .hero-bg {
+            background-color: #0F172A;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.10) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* تأثيرات بطاقات المنتجات */
+        .product-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        /* إخفاء شريط التمرير الأفقي للفلاتر */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Navbar) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <!-- شريط العروض العلوي -->
+        <div class="bg-couba-navy text-white text-xs sm:text-sm py-2 px-4 text-center">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                    <i class="fa-solid fa-sparkles ml-1 text-amber-400"></i> عرض الإطلاق
+                </span>
+                <span>خصم <strong>20%</strong> على جميع البرامج وشيتات الإكسل عند استخدام الكود:</span>
+                <button onclick="copyCouponCode('COUBA20')" class="bg-couba-emerald hover:bg-emerald-500 text-white font-num font-bold px-3 py-0.5 rounded-lg transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm" title="اضغط لنسخ كود الخصم">
+                    <span>COUBA20</span>
+                    <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- الشريط الرئيسي -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- الشعار الرسمي -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-couba-navy via-slate-800 to-emerald-900 flex items-center justify-center text-white shadow-md border border-slate-700 group-hover:scale-105 transition">
+                        <div class="relative flex items-center justify-center">
+                            <i class="fa-solid fa-calculator text-emerald-400 text-xl"></i>
+                            <span class="absolute -top-1.5 -right-2 w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-base sm:text-xl font-black text-couba-navy block">كوبا للمحاسبة والبرامج المحاسبية</span>
+                        <span class="text-[11px] sm:text-xs font-num font-bold text-couba-emerald tracking-wide block">Couba for Accounting</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-bold text-slate-700">
+                    <a href="#hero" class="hover:text-couba-emerald transition">الرئيسية</a>
+                    <a href="#products-section" onclick="setCategory('software')" class="hover:text-couba-emerald transition">البرامج المحاسبية</a>
+                    <a href="#products-section" onclick="setCategory('excel-finance')" class="hover:text-couba-emerald transition">شيتات الإكسل</a>
+                    <a href="#products-section" onclick="setCategory('bundles')" class="hover:text-couba-emerald transition flex items-center gap-1.5">
+                        <span>باقات التوفير</span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">خصم 45%</span>
+                    </a>
+                    <a href="#faq-section" class="hover:text-couba-emerald transition">الأسئلة الشائعة</a>
+                    <a href="#footer-contact" class="hover:text-couba-emerald transition">تواصل معنا</a>
+                </nav>
+
+                <!-- الأدوات: تبديل العملة + السلة + زر القائمة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر تبديل العملة SAR / USD -->
+                    <button id="currency-toggle" onclick="toggleCurrency()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-couba-navy font-num font-bold text-xs sm:text-sm border border-slate-200 transition cursor-pointer" title="تغيير العملة">
+                        <i class="fa-solid fa-coins text-amber-500"></i>
+                        <span id="currency-label">SAR</span>
+                        <i class="fa-solid fa-repeat text-[10px] text-slate-400"></i>
+                    </button>
+
+                    <!-- زر لوحة تحكم المسؤول -->
+                    <button onclick="openAdminGate()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer" title="لوحة تحكم المسؤول">
+                        <i class="fa-solid fa-lock text-amber-600"></i>
+                        <span class="hidden md:inline">لوحة الإدارة</span>
+                    </button>
+
+                    <!-- أيقونة سلة التسوق -->
+                    <button onclick="openCart()" class="relative p-3 rounded-xl bg-couba-navy hover:bg-slate-800 text-white transition shadow-sm cursor-pointer" aria-label="سلة التسوق">
+                        <i class="fa-solid fa-cart-shopping text-base sm:text-lg"></i>
+                        <span id="cart-count-badge" class="absolute -top-2 -left-2 bg-couba-emerald text-white font-num text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل والتابلت -->
+                    <button onclick="toggleMobileNav()" class="xl:hidden p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-couba-navy transition cursor-pointer" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-nav" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#hero" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">الرئيسية</a>
+            <a href="#products-section" onclick="setCategory('software'); toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">البرامج المحاسبية</a>
+            <a href="#products-section" onclick="setCategory('excel-finance'); toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">شيتات الإكسل</a>
+            <a href="#products-section" onclick="setCategory('bundles'); toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">باقات التوفير</a>
+            <a href="#faq-section" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">الأسئلة الشائعة</a>
+            <a href="#footer-contact" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">تواصل معنا</a>
+            <button onclick="toggleMobileNav(); openAdminGate();" class="w-full text-right px-4 py-2.5 rounded-xl font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 transition flex items-center gap-2">
+                <i class="fa-solid fa-lock text-amber-600"></i>
+                <span>لوحة تحكم المسؤول</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الترحيبي (Hero Section) ==================== -->
+    <section id="hero" class="hero-bg text-white py-14 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- المحتوى النصي -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 px-4 py-1.5 rounded-full text-emerald-300 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                        <span>حلول كوبا السحابية وقوالب الإكسل المعتمدة للشركات ورواد الأعمال</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.2] tracking-tight">
+                        ارتقِ بإدارتك المالية مع حلول <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-200">كوبا المحاسبية</span> وشيتات الإكسل الذكية
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        أنظمة محاسبية سحابية متكاملة وقوالب Excel احترافية مفتوحة المصدر جاهزة للتحميل الفوري. صُممت بدقة متناهية لتبسيط الحسابات، المخازن، والرواتب دون تعقيد.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-couba-emerald hover:bg-emerald-500 text-white font-bold text-base shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2.5">
+                            <span>استكشف المنتجات الآن</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <button onclick="openConsultationModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-base transition flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-headset text-amber-400"></i>
+                            <span>اطلب استشارة مجانية</span>
+                        </button>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-num">+5,000</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">عميل وشركة يثقون بكوبا</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400 font-num">+45</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">قالب وبرنامج محاسبي</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-white">مجاني 100%</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">دعم فني وتحديثات مستمرة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض التفاعلية للوحة تحكم كوبا -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs text-slate-400 font-num">Couba_ERP_Dashboard.xlsx</span>
+                        </div>
+
+                        <!-- بطاقات الأرقام -->
+                        <div class="grid grid-cols-2 gap-3.5 mb-5">
+                            <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700/60">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>إجمالي المبيعات</span>
+                                    <i class="fa-solid fa-wallet text-emerald-400"></i>
+                                </div>
+                                <div class="text-xl font-extrabold text-white font-num mt-1.5">645,800 <span class="text-xs text-slate-400">SAR</span></div>
+                                <div class="text-[11px] text-emerald-400 mt-1 font-semibold">
+                                    <i class="fa-solid fa-arrow-trend-up ml-1"></i>نمو +24.8%
+                                </div>
+                            </div>
+                            <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700/60">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>صافي الأرباح</span>
+                                    <i class="fa-solid fa-chart-pie text-amber-400"></i>
+                                </div>
+                                <div class="text-xl font-extrabold text-emerald-400 font-num mt-1.5">218,450 <span class="text-xs text-slate-400">SAR</span></div>
+                                <div class="text-[11px] text-slate-300 mt-1">هامش ربح <span class="font-num font-bold text-amber-400">33.8%</span></div>
+                            </div>
+                        </div>
+
+                        <!-- مخطط بياني تفاعلي مرئي -->
+                        <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
+                            <div class="flex items-center justify-between text-xs mb-3">
+                                <span class="text-slate-300 font-bold">تحليل الأداء المالي الشهري</span>
+                                <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-md text-[11px] font-bold">تحديث تلقائي</span>
+                            </div>
+                            <div class="flex items-end justify-between h-28 gap-2.5 pt-3">
+                                <div class="w-full bg-emerald-500/80 hover:bg-emerald-400 transition rounded-t-lg h-[48%]"></div>
+                                <div class="w-full bg-emerald-500/80 hover:bg-emerald-400 transition rounded-t-lg h-[62%]"></div>
+                                <div class="w-full bg-emerald-500/80 hover:bg-emerald-400 transition rounded-t-lg h-[55%]"></div>
+                                <div class="w-full bg-emerald-500/80 hover:bg-emerald-400 transition rounded-t-lg h-[78%]"></div>
+                                <div class="w-full bg-amber-400/90 hover:bg-amber-300 transition rounded-t-lg h-[70%]"></div>
+                                <div class="w-full bg-gradient-to-t from-emerald-600 to-teal-300 rounded-t-lg h-[95%] shadow-lg shadow-emerald-500/20"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-400 font-num mt-2">
+                                <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3 text-xs">
+                            <span class="text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-amber-400"></i>
+                                تسليم فوري لملفات الإكسل وتفعيل الحسابات
+                            </span>
+                            <span class="font-num font-bold text-emerald-400">100% آمن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. شريط المميزات (Features Bar) ==================== -->
+    <section class="bg-white border-b border-slate-200 py-8 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-couba-emerald flex items-center justify-center text-xl shrink-0 border border-emerald-100">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-couba-navy text-sm">تحميل فوري بعد الدفع</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">احصل على ملفاتك وروابط التفعيل مباشرة فور إتمام عملية الشراء.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl shrink-0 border border-blue-100">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-couba-navy text-sm">معادلات ولوحات تحكم تفاعلية</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">تقارير ورسوم بيانية ديناميكية (Dashboards) تُحدّث تلقائياً عند الإدخال.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0 border border-amber-100">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-couba-navy text-sm">متوافق مع الضريبة والفوترة</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">يدعم ضريبة القيمة المضافة (VAT) ومتطلبات الفوترة الإلكترونية.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl shrink-0 border border-purple-100">
+                        <i class="fa-solid fa-life-ring"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-couba-navy text-sm">دعم فني وتدريب مجاني</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">فريق خبراء كوبا معك خطوة بخطوة مع شروحات فيديو تفصيلية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم المنتجات مع البحث والفلترة المتقدمة ==================== -->
+    <section id="products-section" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- رأس القسم -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="inline-block text-couba-emerald font-extrabold text-xs sm:text-sm bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 mb-2">
+                    متجر كوبا الرقمي • Couba Store
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-couba-navy">البرامج المحاسبية وشيتات الإكسل الجاهزة</h2>
+            </div>
+            <p class="text-slate-600 text-sm max-w-md">
+                اختر الحل الأنسب لنشاطك التجاري. جميع شيتات الإكسل مفتوحة المصدر وقابلة للتعديل، وجميع البرامج تشمل التحديثات المجانية.
+            </p>
+        </div>
+
+        <!-- شريط البحث والفلترة والترتيب -->
+        <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-8 space-y-4">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                <!-- مربع البحث الفوري -->
+                <div class="relative flex-1 max-w-xl">
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="ابحث باسم البرنامج أو شيت الإكسل أو المميزات (مثال: مخازن، رواتب، ERP)..." 
+                           class="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-sm text-couba-navy rounded-2xl pr-11 pl-10 py-3.5 border border-slate-200 focus:border-couba-emerald focus:ring-4 focus:ring-emerald-500/10 outline-none transition">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2 cursor-pointer">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- الترتيب وعداد المنتجات -->
+                <div class="flex items-center justify-between sm:justify-end gap-3">
+                    <span id="products-counter" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">عرض 8 منتجات</span>
+                    <select id="sort-dropdown" onchange="handleSort(this.value)" class="bg-slate-50 border border-slate-200 text-couba-navy text-xs sm:text-sm font-bold rounded-xl px-4 py-3 outline-none focus:border-couba-emerald cursor-pointer">
+                        <option value="default">الترتيب: الموصى به</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="rating">التقييم: الأعلى تقييماً</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- أزرار التصنيفات -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar pt-2 border-t border-slate-100">
+                <button data-category="all" onclick="setCategory('all')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-couba-navy text-white shadow-sm transition cursor-pointer">
+                    الكل
+                </button>
+                <button data-category="software" onclick="setCategory('software')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    برامج محاسبية متكاملة
+                </button>
+                <button data-category="excel-finance" onclick="setCategory('excel-finance')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    شيتات إكسل مالية
+                </button>
+                <button data-category="excel-sales" onclick="setCategory('excel-sales')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    شيتات مخازن ومبيعات
+                </button>
+                <button data-category="hr-payroll" onclick="setCategory('hr-payroll')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    الموارد البشرية والرواتب
+                </button>
+                <button data-category="bundles" onclick="setCategory('bundles')" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                    <i class="fa-solid fa-crown text-amber-500 ml-1"></i> باقات التوفير
+                </button>
+            </div>
+        </div>
+
+        <!-- شبكة عرض البطاقات (8 منتجات) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- يتم الحقن عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج -->
+        <div id="no-results-box" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center my-6">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-couba-navy">لا توجد منتجات مطابقة لخيارات البحث الحالية</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">حاول البحث بكلمة أخرى أو تصفح جميع أقسام متجر كوبا.</p>
+            <button onclick="resetAllFilters()" class="px-6 py-3 rounded-xl bg-couba-emerald hover:bg-emerald-500 text-white text-sm font-bold transition cursor-pointer">
+                إعادة عرض كافة المنتجات
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الأسئلة الشائعة (FAQ) ==================== -->
+    <section id="faq-section" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-couba-emerald font-extrabold text-sm">مركز المساعدة</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-couba-navy mt-1">الأسئلة الشائعة حول منتجات كوبا</h2>
+                <p class="text-slate-500 text-sm mt-2">كل ما تحتاج معرفته حول الترخيص، التحميل، والدعم الفني</p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- سؤال 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-couba-navy hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>كيف أستلم شيت الإكسل أو البرنامج المحاسبي بعد إتمام الدفع؟</span>
+                        <i class="fa-solid fa-chevron-down text-couba-emerald transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        بمجرد إتمام عملية الدفع بنجاح، ستظهر لك مباشرة شاشة تأكيد الطلب وبها روابط التحميل الفورية، كما يتم إرسال نسخة من الملفات وبيانات التفعيل إلى بريدك الإلكتروني ورقم الواتساب المسجل.
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-couba-navy hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>هل شيتات الإكسل مفتوحة المصدر وقابلة للتعديل؟</span>
+                        <i class="fa-solid fa-chevron-down text-couba-emerald transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        نعم، جميع شيتات الإكسل من "كوبا للمحاسبة" تأتي بمعادلات مفتوحة وغير مقفلة بكلمة مرور، مما يتيح لك إضافة شعار شركتك وتعديل البنود والحسابات بما يناسب طبيعة نشاطك التجاري بكل حرية.
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-couba-navy hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>هل هناك اشتراك شهري أم الدفع لمرة واحدة فقط؟</span>
+                        <i class="fa-solid fa-chevron-down text-couba-emerald transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        جميع شيتات الإكسل والبرامج المكتبية تُدفع قيمتها لمرة واحدة فقط مدى الحياة وتشمل التحديثات المجانية. أما الأنظمة السحابية (ERP) فتمنحك اشتراكاً سنوياً شاملاً الاستضافة السحابية والنسخ الاحتياطي والدعم الفني.
+                    </div>
+                </div>
+
+                <!-- سؤال 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-couba-navy hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>ما هي إصدارات Excel المطلوبة لتشغيل القوالب؟</span>
+                        <i class="fa-solid fa-chevron-down text-couba-emerald transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                        تعمل كافة القوالب بكفاءة عالية على Microsoft Excel 2016، 2019، 2021، و Office 365 على أنظمة Windows و Mac باللغتين العربية والإنجليزية.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer id="footer-contact" class="bg-couba-navy text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- عن كوبا -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <span class="text-lg font-black text-white block">كوبا للمحاسبة والبرامج المحاسبية</span>
+                            <span class="text-xs font-num font-bold text-emerald-400">Couba for Accounting</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        شريكك التقني والمالي الأول لتطوير الأنظمة المحاسبية السحابية وقوالب الإكسل الاحترافية للشركات الصغيرة والمتوسطة ورواد الأعمال في العالم العربي.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-couba-emerald text-white flex items-center justify-center transition" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-couba-emerald text-white flex items-center justify-center transition" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-couba-emerald text-white flex items-center justify-center transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-couba-emerald text-white flex items-center justify-center transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- أقسام المتجر -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">أقسام المتجر</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#products-section" onclick="setCategory('software')" class="hover:text-emerald-400 transition">البرامج المحاسبية السحابية</a></li>
+                        <li><a href="#products-section" onclick="setCategory('excel-finance')" class="hover:text-emerald-400 transition">شيتات الإكسل المالية</a></li>
+                        <li><a href="#products-section" onclick="setCategory('excel-sales')" class="hover:text-emerald-400 transition">إدارة المخازن ونقاط البيع</a></li>
+                        <li><a href="#products-section" onclick="setCategory('hr-payroll')" class="hover:text-emerald-400 transition">مسيرات الرواتب وشؤون الموظفين</a></li>
+                        <li><a href="#products-section" onclick="setCategory('bundles')" class="hover:text-amber-400 transition">الباقات الشاملة الموفرة</a></li>
+                    </ul>
+                </div>
+
+                <!-- روابط مساعدة -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">الدعم والسياسات</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#faq-section" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a></li>
+                        <li><button onclick="openConsultationModal()" class="hover:text-emerald-400 transition cursor-pointer">طلب تصميم شيت إكسل مخصص</button></li>
+                        <li><a href="#faq-section" class="hover:text-emerald-400 transition">سياسة التحديثات والترخيص</a></li>
+                        <li><a href="#faq-section" class="hover:text-emerald-400 transition">دليل التوافق مع الفوترة الإلكترونية</a></li>
+                    </ul>
+                </div>
+
+                <!-- تواصل معنا -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-extrabold text-base mb-4">تواصل مع فريق كوبا</h4>
+                    <div class="flex items-center gap-3 text-sm text-slate-400">
+                        <i class="fa-solid fa-envelope text-emerald-400"></i>
+                        <span class="font-num">support@couba-acc.com</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-slate-400">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                        <span class="font-num" dir="ltr">+966 50 000 2026</span>
+                    </div>
+                    <div class="pt-3">
+                        <span class="text-xs text-slate-400 block mb-2">وسائل الدفع الآمنة المدعومة:</span>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-num font-bold text-white">
+                            <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg">mada مدى</span>
+                            <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg">VISA</span>
+                            <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg">MasterCard</span>
+                            <span class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg">Apple Pay</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© <span class="font-num">2026</span> جميع الحقوق محفوظة لـ <strong class="text-white">كوبا للمحاسبة والبرامج المحاسبية - Couba for Accounting</strong>.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="openAdminGate()" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>دخول المسؤولين (Admin)</span>
+                    </button>
+                    <span>|</span>
+                    <p>صُمم بعناية لخدمة المحاسبين ورواد الأعمال</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 5. نافذة معاينة تفاصيل المنتج (Product Details Modal) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+            <!-- رأس النافذة -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+                <span id="modal-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-couba-emerald border border-emerald-200"></span>
+                <button onclick="closeProductModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- محتوى التفاصيل -->
+            <div id="modal-body" class="p-6 sm:p-8">
+                <!-- يتم الحقن ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. سلة التسوق الجانبية (Slide-over Cart Drawer) ==================== -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="p-5 bg-couba-navy text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base">سلة المشتريات الرقمية</h3>
+                    <span id="drawer-items-count" class="text-xs text-slate-300">0 منتجات في السلة</span>
+                </div>
+            </div>
+            <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- قائمة عناصر السلة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم الحقن عبر JavaScript -->
+        </div>
+
+        <!-- قسم كود الخصم والملخص المالي -->
+        <div id="cart-footer" class="p-5 bg-slate-50 border-t border-slate-200 space-y-4">
+            <!-- إدخال كود الخصم -->
+            <div>
+                <label class="text-xs font-bold text-slate-600 block mb-1.5">هل لديك كود خصم؟ (جرب <span class="font-num text-couba-emerald">COUBA20</span>)</label>
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-input" placeholder="أدخل كود الخصم هنا" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-num font-bold uppercase outline-none focus:border-couba-emerald">
+                    <button onclick="applyCoupon()" class="px-4 py-2.5 rounded-xl bg-couba-navy hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                        تطبيق
+                    </button>
+                </div>
+                <p id="coupon-message" class="text-xs mt-1.5 hidden font-semibold"></p>
+            </div>
+
+            <!-- تفاصيل الحساب -->
+            <div class="space-y-2 text-sm border-t border-slate-200 pt-3">
+                <div class="flex justify-between text-slate-600">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal" class="font-num font-bold text-couba-navy">0 SAR</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-couba-emerald font-bold">
+                    <span>الخصم (20%):</span>
+                    <span id="cart-discount" class="font-num">- 0 SAR</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-couba-navy pt-2 border-t border-slate-200">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="cart-total" class="font-num text-couba-emerald text-lg">0 SAR</span>
+                </div>
+            </div>
+
+            <button id="checkout-btn" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-couba-emerald hover:bg-emerald-500 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>إتمام الطلب والدفع الفوري</span>
+                <i class="fa-solid fa-lock text-xs"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 7. نموذج إتمام الطلب والدفع الرقمي (Checkout Modal) ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <!-- رأس النافذة -->
+            <div class="px-6 py-4 bg-couba-navy text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
+                    <h3 class="font-extrabold text-base">إتمام الطلب والتسليم الرقمي الفوري</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- نموذج البيانات والدفع -->
+            <form id="checkout-form" onsubmit="processOrder(event)" class="p-6 space-y-4">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900 flex items-center justify-between">
+                    <span><i class="fa-solid fa-circle-info text-couba-emerald ml-1.5"></i> المبلغ المستحق للدفع:</span>
+                    <span id="checkout-amount-display" class="font-num font-black text-base text-couba-emerald">0 SAR</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-couba-navy mb-1.5">الاسم الكامل أو اسم المنشأة *</label>
+                    <input type="text" id="cust-name" required placeholder="مثال: شركة الأفق للتجارة / أحمد المنصور" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-couba-emerald focus:bg-white transition">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-couba-navy mb-1.5">البريد الإلكتروني (لإرسال الروابط) *</label>
+                        <input type="email" id="cust-email" required placeholder="name@company.com" dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-num outline-none focus:border-couba-emerald focus:bg-white transition text-left">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-couba-navy mb-1.5">رقم الواتساب (للدعم والتفعيل) *</label>
+                        <input type="tel" id="cust-phone" required placeholder="+966 5X XXX XXXX" dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-num outline-none focus:border-couba-emerald focus:bg-white transition text-left">
+                    </div>
+                </div>
+
+                <!-- اختيار وسيلة الدفع -->
+                <div>
+                    <label class="block text-xs font-extrabold text-couba-navy mb-2">اختر وسيلة الدفع المفضلة *</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="مدى (mada)" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-couba-emerald peer-checked:bg-emerald-50/50 flex items-center justify-between transition">
+                                <span class="text-xs font-bold text-couba-navy">بطاقة مدى</span>
+                                <span class="font-num font-black text-xs text-blue-600">mada</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="فيزا / ماستركارد" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-couba-emerald peer-checked:bg-emerald-50/50 flex items-center justify-between transition">
+                                <span class="text-xs font-bold text-couba-navy">بطاقة ائتمانية</span>
+                                <i class="fa-brands fa-cc-visa text-indigo-700 text-base"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="Apple Pay" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-couba-emerald peer-checked:bg-emerald-50/50 flex items-center justify-between transition">
+                                <span class="text-xs font-bold text-couba-navy">Apple Pay</span>
+                                <i class="fa-brands fa-apple-pay text-slate-900 text-xl"></i>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment-method" value="تحويل بنكي مباشر" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-couba-emerald peer-checked:bg-emerald-50/50 flex items-center justify-between transition">
+                                <span class="text-xs font-bold text-couba-navy">تحويل بنكي</span>
+                                <i class="fa-solid fa-building-columns text-slate-600"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl bg-couba-emerald hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>تأكيد الدفع واستلام الملفات فوراً</span>
+                </button>
+            </form>
+
+            <!-- شاشة نجاح الطلب وروابط التحميل الفورية -->
+            <div id="order-success-view" class="hidden p-6 sm:p-8 text-center space-y-5">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-couba-emerald flex items-center justify-center text-4xl mx-auto shadow-inner">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full font-num" id="order-number-badge">ORDER #CB-9482</span>
+                    <h3 class="text-2xl font-black text-couba-navy mt-2">تم تأكيد طلبك بنجاح!</h3>
+                    <p id="order-customer-msg" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+                </div>
+
+                <!-- قائمة روابط التحميل المباشرة للمنتجات المشتراة -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-right space-y-3">
+                    <div class="text-xs font-extrabold text-couba-navy flex items-center gap-2">
+                        <i class="fa-solid fa-download text-couba-emerald"></i>
+                        <span>روابط التحميل المباشرة وتفعيل التراخيص:</span>
+                    </div>
+                    <div id="purchased-downloads-list" class="space-y-2">
+                        <!-- يتم الحقن عبر JS -->
+                    </div>
+                </div>
+
+                <button onclick="finishAndResetOrder()" class="w-full py-3.5 rounded-2xl bg-couba-navy hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+                    العودة إلى متجر كوبا
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة طلب استشارة أو قالب مخصص -->
+    <div id="consultation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-couba-navy text-base">طلب استشارة أو تصميم شيت مخصص</h3>
+                <button onclick="closeConsultationModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitConsultation(event)" class="space-y-3.5">
+                <p class="text-xs text-slate-500">أخبرنا بطبيعة نشاطك وسيتواصل معك مستشار كوبا المحاسبي لاقتراح النظام الأنسب أو تصميم قالب Excel مخصص لك.</p>
+                <input type="text" required placeholder="الاسم الكريم" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-couba-emerald">
+                <input type="tel" required placeholder="رقم الجوال / الواتساب" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-couba-emerald">
+                <textarea rows="3" required placeholder="اشرح باختصار احتياجك المحاسبي أو الشيت المطلوب..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-couba-emerald"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-couba-emerald hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
+                    إرسال الطلب الآن
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 8. نافذة تسجيل دخول المسؤول (Admin Login Modal) ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-couba-navy text-base">بوابة إدارة متجر كوبا</h3>
+                        <span class="text-[11px] text-slate-500">الوصول مخصص لمسؤولي المتجر فقط</span>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-couba-navy mb-1.5">كلمة مرور المسؤول</label>
+                    <input type="password" id="admin-password-input" required placeholder="أدخل كلمة المرور..." dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-num outline-none focus:border-couba-emerald focus:bg-white transition text-left">
+                    <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-key text-amber-500"></i>
+                        <span>كلمة المرور الافتراضية للتجربة: <strong class="font-num text-couba-navy select-all">couba2026</strong></span>
+                    </p>
+                </div>
+                <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                    كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.
+                </p>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-couba-navy hover:bg-slate-800 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-unlock-keyhole text-emerald-400"></i>
+                    <span>دخول إلى لوحة التحكم</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 9. لوحة تحكم المسؤول المتكاملة (Admin Dashboard Modal) ==================== -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="min-h-screen max-w-7xl mx-auto p-3 sm:p-6 flex flex-col">
+            <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex-1 flex flex-col">
+                <!-- شريط لوحة الإدارة العلوي -->
+                <div class="bg-couba-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-black text-base sm:text-lg">لوحة تحكم المسؤول • كوبا للمحاسبة</h2>
+                                <span id="cloud-sync-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                    <i class="fa-solid fa-cloud ml-1"></i>متصل بالسحابة
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400">إدارة طلبات العملاء في الوقت الفعلي وتحديث المنتجات والأسعار</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="exportOrdersToCSV()" class="px-4 py-2.5 rounded-xl bg-couba-emerald hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-2 transition cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>تصدير إلى Excel (CSV)</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 text-xs font-bold transition cursor-pointer" title="تسجيل الخروج">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                        <button onclick="closeAdminDashboard()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition cursor-pointer">
+                            العودة للمتجر
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقات الإحصائيات السريعة -->
+                <div class="p-6 bg-slate-50 border-b border-slate-200">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                                <span>إجمالي الطلبات</span>
+                                <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span>
+                            </div>
+                            <div id="stat-total-orders" class="text-2xl font-black text-couba-navy font-num mt-2">0</div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                                <span>إجمالي المبيعات (SAR)</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-couba-emerald flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></span>
+                            </div>
+                            <div id="stat-total-revenue" class="text-2xl font-black text-couba-emerald font-num mt-2">0 SAR</div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                                <span>طلبات قيد المراجعة</span>
+                                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clock"></i></span>
+                            </div>
+                            <div id="stat-pending-orders" class="text-2xl font-black text-amber-600 font-num mt-2">0</div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                                <span>الطلبات المكتملة</span>
+                                <span class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-circle-check"></i></span>
+                            </div>
+                            <div id="stat-completed-orders" class="text-2xl font-black text-teal-700 font-num mt-2">0</div>
+                        </div>
+                    </div>
+
+                    <!-- تبويبات لوحة التحكم -->
+                    <div class="flex items-center gap-3 mt-6 border-b border-slate-200 pb-3">
+                        <button id="tab-btn-orders" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl bg-couba-navy text-white text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span>سجل طلبات العملاء</span>
+                        </button>
+                        <button id="tab-btn-products" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span>إدارة المنتجات والأسعار</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب 1: إدارة الطلبات -->
+                <div id="admin-tab-orders" class="p-6 flex-1 space-y-4">
+                    <!-- أدوات البحث والفلترة للطلبات -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="ابحث برقم الطلب، اسم العميل، أو رقم الجوال..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pr-10 pl-4 py-2.5 text-xs sm:text-sm outline-none focus:border-couba-emerald focus:bg-white">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500">تصفية بالحالة:</span>
+                            <select id="admin-status-filter" onchange="renderAdminOrders()" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-couba-navy outline-none focus:border-couba-emerald cursor-pointer">
+                                <option value="all">جميع الحالات</option>
+                                <option value="قيد المراجعة">قيد المراجعة</option>
+                                <option value="مكتمل">مكتمل</option>
+                                <option value="ملغى">ملغى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- جدول الطلبات -->
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-xs font-extrabold border-b border-slate-200">
+                                    <th class="py-3.5 px-4">رقم الطلب والتاريخ</th>
+                                    <th class="py-3.5 px-4">بيانات العميل</th>
+                                    <th class="py-3.5 px-4">المنتجات المطلوبة</th>
+                                    <th class="py-3.5 px-4">الإجمالي والدفع</th>
+                                    <th class="py-3.5 px-4">حالة الطلب</th>
+                                    <th class="py-3.5 px-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm bg-white">
+                                <!-- يتم الحقن ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب 2: إدارة المنتجات وإضافة منتج جديد -->
+                <div id="admin-tab-products" class="hidden p-6 flex-1 space-y-6">
+                    <!-- نموذج إضافة منتج جديد -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h3 class="font-extrabold text-couba-navy text-sm mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-plus text-couba-emerald"></i>
+                            <span>إضافة برنامج محاسبي أو شيت إكسل جديد للمتجر</span>
+                        </h3>
+                        <form id="add-product-form" onsubmit="handleAddNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <input type="text" id="new-prod-name" required placeholder="اسم المنتج أو الشيت *" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-couba-emerald">
+                            
+                            <select id="new-prod-category" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-couba-navy outline-none focus:border-couba-emerald">
+                                <option value="software">برامج محاسبية متكاملة</option>
+                                <option value="excel-finance">شيتات إكسل مالية</option>
+                                <option value="excel-sales">شيتات مخازن ومبيعات</option>
+                                <option value="hr-payroll">الموارد البشرية والرواتب</option>
+                                <option value="bundles">باقات التوفير</option>
+                            </select>
+
+                            <input type="number" id="new-prod-price" required min="1" placeholder="السعر بالريال السعودي (SAR) *" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-num outline-none focus:border-couba-emerald">
+
+                            <input type="number" id="new-prod-old-price" required min="1" placeholder="السعر قبل الخصم (SAR) *" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-num outline-none focus:border-couba-emerald">
+
+                            <input type="text" id="new-prod-badge" required placeholder="الشارة (مثال: إصدار 2026)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-couba-emerald">
+
+                            <input type="text" id="new-prod-format" required placeholder="صيغة الملف (مثال: Excel .xlsx)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-couba-emerald">
+
+                            <input type="text" id="new-prod-desc" required placeholder="وصف مختصر للمنتج ومميزاته *" class="sm:col-span-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-couba-emerald">
+
+                            <button type="submit" class="sm:col-span-2 lg:col-span-4 py-3 rounded-xl bg-couba-emerald hover:bg-emerald-500 text-white font-extrabold text-xs transition cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>نشر المنتج في المتجر فوراً</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- قائمة المنتجات الحالية لتعديل الأسعار أو الحذف -->
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-xs font-extrabold border-b border-slate-200">
+                                    <th class="py-3 px-4">المنتج</th>
+                                    <th class="py-3 px-4">التصنيف</th>
+                                    <th class="py-3 px-4">السعر الحالي (SAR)</th>
+                                    <th class="py-3 px-4 text-center">تحديث السعر / حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm bg-white">
+                                <!-- يتم الحقن ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم (Toast Notification) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-couba-navy text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-text">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- ==================== المنطق البرمجي المتكامل + Firebase Firestore ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. البيانات الافتراضية للمنتجات الـ 8 لمتجر كوبا للمحاسبة والبرامج المحاسبية
+        const defaultProductsData = [
+            {
+                id: 1,
+                name: "نظام كوبا المحاسبي السحابي المتكامل (Couba ERP)",
+                category: "software",
+                badge: "برنامج سحابي متكامل",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                priceSAR: 1190,
+                oldPriceSAR: 1490,
+                rating: 4.9,
+                reviews: 214,
+                icon: "fa-cloud",
+                gradient: "from-slate-900 via-blue-950 to-slate-800",
+                accentColor: "text-sky-400",
+                shortDesc: "نظام ERP سحابي شامل لإدارة الحسابات العامة، الفوترة الإلكترونية (ZATCA)، المخزون، ونقاط البيع من أي مكان.",
+                fullDesc: "نظام كوبا السحابي هو الحل المتكامل لإدارة الشركات والمؤسسات التجارية. يربط بين المبيعات، المشتريات، المخازن، والقيود المحاسبية الآلية مع إصدار فواتير إلكترونية معتمدة بـ QR Code.",
+                features: [
+                    "قيود محاسبية آلية وشجرة حسابات مرنة متعددة المستويات",
+                    "متوافق 100% مع متطلبات الفوترة الإلكترونية وضريبة القيمة المضافة",
+                    "إدارة فروع ومستودعات غير محدودة مع صلاحيات مستخدمين دقيقة",
+                    "تطبيق سحابي يعمل على الحاسوب والجوال مع نسخ احتياطي يومي"
+                ],
+                requirements: "متصفح ويب حديث (Windows / Mac / iOS / Android) + اتصال بالإنترنت",
+                fileFormat: "اشتراك سحابي سنوي + تدريب مجاني"
+            },
+            {
+                id: 2,
+                name: "شيت الإكسل الشامل لإدارة الحسابات والقوائم المالية",
+                category: "excel-finance",
+                badge: "ملف Excel مفتوح المصدر",
+                badgeColor: "bg-emerald-50 text-couba-emerald border-emerald-200",
+                priceSAR: 185,
+                oldPriceSAR: 250,
+                rating: 5.0,
+                reviews: 342,
+                icon: "fa-file-excel",
+                gradient: "from-emerald-950 via-slate-900 to-teal-950",
+                accentColor: "text-emerald-400",
+                shortDesc: "دورة محاسبية كاملة في Excel: قيود اليومية، الأستاذ العام، ميزان المراجعة، قائمة الدخل، والميزانية العمومية.",
+                fullDesc: "قالب المحاسبة الذهبي على الإكسل، يغنيك عن البرامج المعقدة. بمجرد تسجيل القيود في دفتر اليومية، يتم ترحيل الأرصدة تلقائياً لإعداد ميزان المراجعة والقوائم المالية والتدفقات النقدية.",
+                features: [
+                    "دليل حسابات قابل للتعديل مع كشف حساب تفصيلي لكل عميل ومورد",
+                    "إعداد تلقائي لقائمة الدخل، المركز المالي، وقائمة التدفقات النقدية",
+                    "لوحة تحكم بصرية (Dashboard) تعرض الإيرادات والمصروفات وصافي الربح",
+                    "معادلات مفتوحة 100% بدون حماية مع فيديو شرح تطبيقي خطوة بخطوة"
+                ],
+                requirements: "Microsoft Excel 2016 أو أحدث (يدعم العربية والإنجليزية)",
+                fileFormat: "ملف Excel (.xlsx) مفتوح المصدر"
+            },
+            {
+                id: 3,
+                name: "شيت إدارة المخازن والمستودعات ونقاط البيع (POS Excel)",
+                category: "excel-sales",
+                badge: "الأكثر مبيعاً للمتاجر",
+                badgeColor: "bg-emerald-50 text-couba-emerald border-emerald-200",
+                priceSAR: 165,
+                oldPriceSAR: 220,
+                rating: 4.8,
+                reviews: 198,
+                icon: "fa-boxes-stacked",
+                gradient: "from-slate-900 via-emerald-950 to-slate-900",
+                accentColor: "text-teal-400",
+                shortDesc: "متابعة دقيقة لحركة الوارد والمنصرف، جرد المخزون الآلي، تنبيهات حد الطلب، وإصدار فواتير المبيعات.",
+                fullDesc: "صُمم خصيصاً للمتاجر والمستودعات للتحكم الكامل في حركة الأصناف، حساب تكلفة البضاعة المباعة، معرفة الأصناف الأكثر ربحية، وتنبيهك تلقائياً عند انخفاض كمية أي صنف.",
+                features: [
+                    "بطاقة صنف ذكية تدعم الباركود والوحدات المتعددة",
+                    "تنبيهات بصرية فورية للأصناف التي وصلت إلى حد إعادة الطلب",
+                    "نموذج فاتورة مبيعات ومشتريات احترافية جاهزة للطباعة أو PDF",
+                    "تقرير أرباح المبيعات حسب الصنف وحسب الفترة الزمنية"
+                ],
+                requirements: "Microsoft Excel 2016 فأحدث (Windows / Mac)",
+                fileFormat: "ملف Excel (.xlsx) + دليل الاستخدام"
+            },
+            {
+                id: 4,
+                name: "برنامج كوبا لإدارة المقاولات والمستخلصات الهندسية",
+                category: "software",
+                badge: "تخصص المقاولات",
+                badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+                priceSAR: 950,
+                oldPriceSAR: 1200,
+                rating: 4.9,
+                reviews: 127,
+                icon: "fa-helmet-safety",
+                gradient: "from-slate-900 via-slate-800 to-amber-950",
+                accentColor: "text-amber-400",
+                shortDesc: "إدارة مراكز التكلفة لكل مشروع، مستخلصات الملاك ومقاولي الباطن، وحساب نسب الإنجاز والاستقطاعات.",
+                fullDesc: "نظام متخصص لشركات المقاولات والمكاتب الهندسية، يتيح تتبع تكاليف كل مشروع بدقة (مواد، عمالة، معدات) وإصدار المستخلصات الجارية والختامية آلياً.",
+                features: [
+                    "مراكز تكلفة مستقلة لكل مشروع مع مقارنة الموازنة التقديرية بالفعلية",
+                    "إدارة مستخلصات الملاك ومقاولي الباطن وحساب التأمين والدفعة المقدمة",
+                    "متابعة العهد النقدية للمهندسين والمشرفين في المواقع",
+                    "تقارير ربحية كل مشروع على حدة في أي لحظة"
+                ],
+                requirements: "نظام Windows 10/11 أو الوصول السحابي عبر المتصفح",
+                fileFormat: "رخصة برنامج كاملة + دعم فني"
+            },
+            {
+                id: 5,
+                name: "شيت مسيرات الرواتب وشؤون الموظفين ونهاية الخدمة",
+                category: "hr-payroll",
+                badge: "متوافق مع نظام العمل",
+                badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+                priceSAR: 145,
+                oldPriceSAR: 190,
+                rating: 4.9,
+                reviews: 276,
+                icon: "fa-users-gear",
+                gradient: "from-slate-900 via-indigo-950 to-slate-900",
+                accentColor: "text-indigo-400",
+                shortDesc: "إعداد مسير الرواتب الشهري، الإضافي، الغياب، السلف، وحاسبة مكافأة نهاية الخدمة والإجازات تلقائياً.",
+                fullDesc: "ملف متكامل لإدارة الموارد البشرية والرواتب، يحسب البدلات، الاستقطاعات، التأمينات الاجتماعية، ومخصصات نهاية الخدمة وفق معادلات دقيقة ومعتمدة.",
+                features: [
+                    "مسير رواتب شهري آلي مع قسيمة راتب (Payslip) قابلة للطباعة لكل موظف",
+                    "حاسبة دقيقة لمكافأة نهاية الخدمة ورصيد الإجازات السنوية",
+                    "متابعة السلف والعهد وتواريخ انتهاء الإقامات والجوازات والعقود",
+                    "لوحة تحليل لتكاليف الرواتب حسب الأقسام والإدارات"
+                ],
+                requirements: "Microsoft Excel 2016 أو أحدث",
+                fileFormat: "ملف Excel (.xlsx) مفتوح المصدر"
+            },
+            {
+                id: 6,
+                name: "لوحة تحكم تحليل المبيعات والأرباح (Sales & KPI Dashboard)",
+                category: "excel-sales",
+                badge: "Dashboard تفاعلي",
+                badgeColor: "bg-emerald-50 text-couba-emerald border-emerald-200",
+                priceSAR: 135,
+                oldPriceSAR: 180,
+                rating: 4.8,
+                reviews: 164,
+                icon: "fa-chart-column",
+                gradient: "from-teal-950 via-slate-900 to-emerald-950",
+                accentColor: "text-emerald-300",
+                shortDesc: "لوحة مؤشرات أداء تنفيذية لتحليل المبيعات حسب المناديب، المناطق، والمنتجات مع مقارنة المستهدف بالمحقق.",
+                fullDesc: "حوّل بيانات مبيعاتك الخام إلى قرارات استراتيجية عبر لوحة تحكم تفاعلية مزودة بأزرار تصفية سريعة (Slicers) تعرض نسب النمو وأفضل العملاء والمناديب.",
+                features: [
+                    "رسوم بيانية ديناميكية تفاعلية تتغير بضغطة زر حسب الشهر أو الفرع",
+                    "قياس نسبة تحقيق الأهداف (Target vs Actual) لكل مندوب مبيعات",
+                    "تحليل قاعدة العملاء (أكثر العملاء شراءً والعملاء المتوقفين)",
+                    "تصميم عصري جاهز للعرض في اجتماعات الإدارة ومجلس المديرين"
+                ],
+                requirements: "Microsoft Excel 2019 أو Office 365",
+                fileFormat: "ملف Excel (.xlsx) احترافي"
+            },
+            {
+                id: 7,
+                name: "نظام إدارة الأقساط والديون والتحصيل الذكي",
+                category: "excel-finance",
+                badge: "لشركات التقسيط والتمويل",
+                badgeColor: "bg-emerald-50 text-couba-emerald border-emerald-200",
+                priceSAR: 155,
+                oldPriceSAR: 210,
+                rating: 4.7,
+                reviews: 119,
+                icon: "fa-hand-holding-dollar",
+                gradient: "from-slate-900 via-slate-800 to-emerald-950",
+                accentColor: "text-emerald-400",
+                shortDesc: "جدولة الأقساط الشهرية تلقائياً، تتبع المتأخرات، إصدار كشوف حساب العملاء وسندات القبض الفورية.",
+                fullDesc: "الحل المثالي لمعارض السيارات، شركات التقسيط، والمؤسسات التي تبيع بالآجل. يقوم بتوليد جدول الأقساط تلقائياً وتنبيهك بالأقساط المستحقة والمتأخرة.",
+                features: [
+                    "توليد تلقائي لجدول الأقساط وتواريخ الاستحقاق بمجرد إدخال العقد",
+                    "فلتر ذكي للأقساط المستحقة اليوم والأقساط المتأخرة عن السداد",
+                    "طباعة سند قبض وكشف حساب تفصيلي لكل عميل بضغطة زر",
+                    "حساب إجمالي المحصل والمتبقي ونسبة التحصيل الكلية"
+                ],
+                requirements: "Microsoft Excel 2016 أو أحدث",
+                fileFormat: "ملف Excel (.xlsx) مفتوح المصدر"
+            },
+            {
+                id: 8,
+                name: "الباقة الذهبية الشاملة (جميع شيتات الإكسل في حزمة واحدة)",
+                category: "bundles",
+                badge: "وفّر 45% • الباقة الذهبية",
+                badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
+                priceSAR: 499,
+                oldPriceSAR: 910,
+                rating: 5.0,
+                reviews: 415,
+                icon: "fa-crown",
+                gradient: "from-amber-950 via-slate-900 to-yellow-950",
+                accentColor: "text-amber-400",
+                shortDesc: "احصل على جميع شيتات كوبا المحاسبية والإدارية والمخازن والرواتب ولوحات التحكم في باقة واحدة متكاملة.",
+                fullDesc: "الحقيبة الشاملة لرواد الأعمال والمحاسبين! تضم كافة شيتات الإكسل الاحترافية في متجر كوبا (المحاسبة والقوائم المالية، المخازن ونقاط البيع، الرواتب والموارد البشرية، لوحة تحليل المبيعات، إدارة الأقساط، ودراسة الجدوى) بسعر استثنائي.",
+                features: [
+                    "تضم 6 أنظمة Excel متكاملة تغطي كافة جوانب شركتك المالية والإدارية",
+                    "توفير أكثر من 45% مقارنة بشراء كل قالب بشكل منفصل",
+                    "جميع الملفات مفتوحة المصدر 100% مع شروحات الفيديو الكاملة",
+                    "تحديثات مجانية مدى الحياة وأولوية في الدعم الفني المباشر"
+                ],
+                requirements: "Microsoft Excel 2016 أو أحدث (Windows / Mac)",
+                fileFormat: "حزمة مضغوطة (ZIP) تحتوي على كافة الملفات والشروحات"
+            }
+        ];
+
+        // 2. حالة التطبيق (State)
+        let productsData = [...defaultProductsData];
+        let ordersData = [];
+        let currentCurrency = 'SAR'; // 'SAR' أو 'USD'
+        const USD_RATE = 0.2667;
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let sortOption = 'default';
+        let cart = [];
+        let discountPercent = 0;
+        let isAdminAuthenticated = false;
+
+        // متغيرات Firebase
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'couba-accounting-store';
+
+        // تهيئة Firebase والمصادقة والمزامنة الفورية
+        async function initCloudStorage() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // المصادقة أولاً قبل أي استعلام
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (currentUser) {
+                        listenToCloudOrders();
+                        listenToCloudProducts();
+                    }
+                });
+            } catch (err) {
+                console.error("Cloud sync error:", err);
+            }
+        }
+
+        // الاستماع الفوري للطلبات من Firestore
+        function listenToCloudOrders() {
+            if (!db || !currentUser) return;
+            const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'couba_orders');
+            onSnapshot(ordersCol, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    fetched.push({ docId: docSnap.id, ...docSnap.data() });
+                });
+                // ترتيب الطلبات من الأحدث للأقدم في الذاكرة
+                fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                ordersData = fetched;
+                if (isAdminAuthenticated) {
+                    updateAdminStats();
+                    renderAdminOrders();
+                }
+            }, (error) => {
+                console.error("Orders snapshot error:", error);
+            });
+        }
+
+        // الاستماع الفوري للمنتجات المخصصة/المحدثة من Firestore
+        function listenToCloudProducts() {
+            if (!db || !currentUser) return;
+            const prodsCol = collection(db, 'artifacts', appId, 'public', 'data', 'couba_products');
+            onSnapshot(prodsCol, (snapshot) => {
+                if (snapshot.empty) return;
+                const cloudMap = new Map();
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    cloudMap.set(String(data.id), { docId: docSnap.id, ...data });
+                });
+
+                // دمج التعديلات والمنتجات الجديدة مع القائمة الافتراضية
+                const merged = defaultProductsData.map(defProd => {
+                    if (cloudMap.has(String(defProd.id))) {
+                        const updated = cloudMap.get(String(defProd.id));
+                        cloudMap.delete(String(defProd.id));
+                        return updated.deleted ? null : { ...defProd, ...updated };
+                    }
+                    return defProd;
+                }).filter(Boolean);
+
+                // إضافة أي منتجات جديدة أضافها المسؤول
+                cloudMap.forEach((newProd) => {
+                    if (!newProd.deleted) merged.push(newProd);
+                });
+
+                productsData = merged;
+                renderProducts();
+                if (isAdminAuthenticated) {
+                    renderAdminProducts();
+                }
+            }, (error) => {
+                console.error("Products snapshot error:", error);
+            });
+        }
+
+        // 3. دالة تنسيق الأسعار حسب العملة المختارة
+        window.formatPrice = function(priceInSAR) {
+            if (currentCurrency === 'SAR') {
+                return `${Math.round(priceInSAR).toLocaleString('en-US')} SAR`;
+            } else {
+                const usd = (priceInSAR * USD_RATE).toFixed(0);
+                return `$${Number(usd).toLocaleString('en-US')} USD`;
+            }
+        };
+
+        window.toggleCurrency = function() {
+            currentCurrency = currentCurrency === 'SAR' ? 'USD' : 'SAR';
+            document.getElementById('currency-label').textContent = currentCurrency;
+            renderProducts();
+            updateCartUI();
+            showToast(`تم تحويل الأسعار إلى ${currentCurrency === 'SAR' ? 'الريال السعودي (SAR)' : 'الدولار الأمريكي (USD)'}`);
+        };
+
+        // 4. عرض المنتجات في الشبكة
+        window.renderProducts = function() {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results-box');
+            const counter = document.getElementById('products-counter');
+
+            let filtered = productsData.filter(item => {
+                const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q || 
+                    item.name.toLowerCase().includes(q) || 
+                    item.shortDesc.toLowerCase().includes(q) ||
+                    item.badge.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            if (sortOption === 'price-low') {
+                filtered.sort((a, b) => a.priceSAR - b.priceSAR);
+            } else if (sortOption === 'price-high') {
+                filtered.sort((a, b) => b.priceSAR - a.priceSAR);
+            } else if (sortOption === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            counter.textContent = `عرض ${filtered.length} من ${productsData.length} منتجات`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-white rounded-3xl border ${product.category === 'bundles' ? 'border-amber-300 ring-2 ring-amber-400/20' : 'border-slate-200'} overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-44 bg-gradient-to-br ${product.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 16px 16px;"></div>
+                            <div class="relative z-10 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full border ${product.badgeColor} shadow-xs">
+                                    ${product.badge}
+                                </span>
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-xs font-num font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-star text-amber-400 text-[11px]"></i>
+                                    ${Number(product.rating).toFixed(1)}
+                                </span>
+                            </div>
+
+                            <div class="relative z-10 flex items-center justify-between mt-3">
+                                <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center ${product.accentColor} text-2xl shadow-lg">
+                                    <i class="fa-solid ${product.icon}"></i>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-[10px] text-slate-300 block font-num">COUBA PRO</span>
+                                    <span class="text-xs font-bold text-white/90">${product.reviews} تقييم</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="font-extrabold text-couba-navy text-base leading-snug line-clamp-2 min-h-[2.75rem] hover:text-couba-emerald transition cursor-pointer" onclick="openProductModal(${product.id})">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-3">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through font-num block">${formatPrice(product.oldPriceSAR)}</span>
+                                <span class="text-lg font-black text-couba-emerald font-num">${formatPrice(product.priceSAR)}</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">
+                                <i class="fa-solid fa-bolt text-amber-500 ml-1"></i>تحميل فوري
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-2">
+                            <button onclick="openProductModal(${product.id})" class="col-span-2 py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-couba-navy text-xs font-extrabold transition cursor-pointer">
+                                التفاصيل
+                            </button>
+                            <button onclick="addToCart(${product.id})" class="col-span-3 py-2.5 px-3 rounded-xl bg-couba-emerald hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // 5. دوال التصفية والبحث
+        window.setCategory = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.category === cat) {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-couba-navy text-white shadow-sm transition cursor-pointer';
+                } else if (btn.dataset.category === 'bundles') {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+                }
+            });
+            renderProducts();
+        };
+
+        window.handleSearch = function(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.trim().length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+            renderProducts();
+        };
+
+        window.clearSearch = function() {
+            document.getElementById('search-input').value = '';
+            handleSearch('');
+        };
+
+        window.handleSort = function(val) {
+            sortOption = val;
+            renderProducts();
+        };
+
+        window.resetAllFilters = function() {
+            clearSearch();
+            setCategory('all');
+            document.getElementById('sort-dropdown').value = 'default';
+            sortOption = 'default';
+            renderProducts();
+        };
+
+        // 6. نافذة تفاصيل المنتج
+        window.openProductModal = function(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const badge = document.getElementById('modal-badge');
+            const body = document.getElementById('modal-body');
+
+            badge.textContent = product.badge;
+            badge.className = `text-xs font-extrabold px-3 py-1 rounded-full border ${product.badgeColor}`;
+
+            body.innerHTML = `
+                <div class="grid md:grid-cols-12 gap-6 items-start">
+                    <div class="md:col-span-5 bg-gradient-to-br ${product.gradient} rounded-2xl p-6 text-white space-y-4 shadow-lg">
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center ${product.accentColor} text-3xl">
+                            <i class="fa-solid ${product.icon}"></i>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-num">
+                            <span class="text-amber-400"><i class="fa-solid fa-star"></i> ${Number(product.rating).toFixed(1)}</span>
+                            <span class="text-slate-300">(${product.reviews} تقييم موثق)</span>
+                        </div>
+                        <div class="pt-3 border-t border-white/15 space-y-2 text-xs">
+                            <div>
+                                <span class="text-slate-400 block">صيغة التسليم:</span>
+                                <span class="font-bold text-white">${product.fileFormat}</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">متطلبات التشغيل:</span>
+                                <span class="font-bold text-emerald-300">${product.requirements}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <h3 class="text-xl sm:text-2xl font-black text-couba-navy leading-snug">${product.name}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">${product.fullDesc || product.shortDesc}</p>
+
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                            <h4 class="text-xs font-extrabold text-couba-navy mb-2.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-couba-emerald"></i>
+                                <span>أبرز المميزات والخصائص التقنية:</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                ${(product.features || [product.shortDesc]).map(f => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-circle-check text-couba-emerald mt-1 shrink-0"></i>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100">
+                            <div>
+                                <span class="text-xs text-slate-400 line-through font-num block">${formatPrice(product.oldPriceSAR)}</span>
+                                <span class="text-2xl font-black text-couba-emerald font-num">${formatPrice(product.priceSAR)}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id}); closeProductModal();" class="px-6 py-3.5 rounded-2xl bg-couba-emerald hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف إلى السلة الآن</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeProductModal = function() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // 7. إدارة سلة التسوق
+        window.addToCart = function(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        };
+
+        window.updateQuantity = function(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        window.removeFromCart = function(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        };
+
+        window.applyCoupon = function() {
+            const input = document.getElementById('coupon-input').value.trim().toUpperCase();
+            const msg = document.getElementById('coupon-message');
+            msg.classList.remove('hidden');
+
+            if (input === 'COUBA20') {
+                discountPercent = 20;
+                msg.textContent = 'تم تفعيل كود الخصم COUBA20 بنجاح (خصم 20%)!';
+                msg.className = 'text-xs mt-1.5 font-bold text-couba-emerald';
+                showToast('تم تطبيق خصم 20% على سلتك!');
+            } else {
+                discountPercent = 0;
+                msg.textContent = 'كود الخصم غير صحيح. جرب استخدام الكود: COUBA20';
+                msg.className = 'text-xs mt-1.5 font-bold text-rose-600';
+            }
+            updateCartUI();
+        };
+
+        window.copyCouponCode = function(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ كود الخصم (${code}) بنجاح!`);
+        };
+
+        function calculateTotals() {
+            const subtotalSAR = cart.reduce((sum, item) => sum + (item.priceSAR * item.qty), 0);
+            const discountSAR = (subtotalSAR * discountPercent) / 100;
+            const totalSAR = subtotalSAR - discountSAR;
+            return { subtotalSAR, discountSAR, totalSAR };
+        }
+
+        window.updateCartUI = function() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count-badge').textContent = totalItems;
+            document.getElementById('drawer-items-count').textContent = `${totalItems} منتجات في السلة`;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <h4 class="font-extrabold text-couba-navy text-base">سلة المشتريات فارغة</h4>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">تصفح البرامج المحاسبية وشيتات الإكسل الجاهزة وأضف ما يناسب أعمالك.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${item.icon} ${item.accentColor}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-xs font-extrabold text-couba-navy truncate">${item.name}</h5>
+                            <span class="text-xs font-num font-bold text-couba-emerald block mt-0.5">${formatPrice(item.priceSAR)}</span>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold flex items-center justify-center cursor-pointer">-</button>
+                                <span class="text-xs font-num font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold flex items-center justify-center cursor-pointer">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-rose-600 p-2 transition cursor-pointer" title="حذف">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotalSAR, discountSAR, totalSAR } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotalSAR);
+            
+            const discountRow = document.getElementById('discount-row');
+            if (discountPercent > 0 && subtotalSAR > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `- ${formatPrice(discountSAR)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            document.getElementById('cart-total').textContent = formatPrice(totalSAR);
+        };
+
+        window.openCart = function() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('-translate-x-full');
+        };
+
+        window.closeCart = function() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('-translate-x-full');
+        };
+
+        // 8. إتمام الطلب وحفظه في قاعدة البيانات السحابية
+        window.openCheckoutModal = function() {
+            if (cart.length === 0) return;
+            closeCart();
+            const { totalSAR } = calculateTotals();
+            document.getElementById('checkout-amount-display').textContent = formatPrice(totalSAR);
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('order-success-view').classList.add('hidden');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCheckoutModal = function() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.processOrder = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || 'بطاقة مدى';
+            const randomOrderNum = `CB-${Math.floor(1000 + Math.random() * 9000)}`;
+            const { totalSAR } = calculateTotals();
+
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+            const newOrderRecord = {
+                orderNumber: randomOrderNum,
+                customerName: name,
+                customerEmail: email,
+                customerPhone: phone,
+                paymentMethod: paymentMethod,
+                items: cart.map(i => ({ id: i.id, name: i.name, qty: i.qty, priceSAR: i.priceSAR })),
+                totalSAR: Math.round(totalSAR),
+                currencyUsed: currentCurrency,
+                status: 'قيد المراجعة',
+                dateString: formattedDate,
+                timestamp: Date.now()
+            };
+
+            // حفظ الطلب في Firestore إذا كان متاحاً، بالإضافة للنسخة المحلية الفورية
+            if (db && currentUser) {
+                try {
+                    const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'couba_orders');
+                    await addDoc(ordersCol, newOrderRecord);
+                } catch (err) {
+                    console.error("Failed to save order to cloud:", err);
+                    ordersData.unshift(newOrderRecord);
+                }
+            } else {
+                ordersData.unshift(newOrderRecord);
+            }
+
+            document.getElementById('order-number-badge').textContent = `ORDER #${randomOrderNum}`;
+            document.getElementById('order-customer-msg').textContent = `شكراً لك ${name}، تم تسجيل طلبك وإرسال الفاتورة الضريبية ونسخة احتياطية إلى ${email}`;
+
+            const downloadsList = document.getElementById('purchased-downloads-list');
+            downloadsList.innerHTML = cart.map(item => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="text-xs font-extrabold text-couba-navy block truncate">${item.name}</span>
+                        <span class="text-[11px] text-slate-500">${item.fileFormat}</span>
+                    </div>
+                    <button type="button" onclick="simulateDownload('${item.name}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-couba-emerald hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل</span>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('order-success-view').classList.remove('hidden');
+        };
+
+        window.simulateDownload = function(fileName) {
+            showToast(`جاري بدء تحميل: ${fileName}`);
+        };
+
+        window.finishAndResetOrder = function() {
+            cart = [];
+            discountPercent = 0;
+            document.getElementById('coupon-input').value = '';
+            document.getElementById('coupon-message').classList.add('hidden');
+            updateCartUI();
+            closeCheckoutModal();
+        };
+
+        // 9. منطق لوحة تحكم المسؤول (Admin Panel Logic)
+        window.openAdminGate = function() {
+            if (isAdminAuthenticated) {
+                openAdminDashboard();
+                return;
+            }
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-login-error').classList.add('hidden');
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAdminLoginModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.verifyAdminPassword = function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-password-input').value.trim();
+            if (pass === 'couba2026') {
+                isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                openAdminDashboard();
+                showToast('مرحباً بك في لوحة تحكم مسؤول كوبا!');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        };
+
+        window.openAdminDashboard = function() {
+            const modal = document.getElementById('admin-dashboard-modal');
+            modal.classList.remove('hidden');
+            updateAdminStats();
+            renderAdminOrders();
+            renderAdminProducts();
+        };
+
+        window.closeAdminDashboard = function() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        };
+
+        window.logoutAdmin = function() {
+            isAdminAuthenticated = false;
+            closeAdminDashboard();
+            showToast('تم تسجيل الخروج من لوحة الإدارة');
+        };
+
+        window.switchAdminTab = function(tab) {
+            const ordersTab = document.getElementById('admin-tab-orders');
+            const productsTab = document.getElementById('admin-tab-products');
+            const btnOrders = document.getElementById('tab-btn-orders');
+            const btnProducts = document.getElementById('tab-btn-products');
+
+            if (tab === 'orders') {
+                ordersTab.classList.remove('hidden');
+                productsTab.classList.add('hidden');
+                btnOrders.className = 'px-5 py-2.5 rounded-xl bg-couba-navy text-white text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2';
+                btnProducts.className = 'px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2';
+            } else {
+                ordersTab.classList.add('hidden');
+                productsTab.classList.remove('hidden');
+                btnProducts.className = 'px-5 py-2.5 rounded-xl bg-couba-navy text-white text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2';
+                btnOrders.className = 'px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center gap-2';
+            }
+        };
+
+        function updateAdminStats() {
+            const totalOrders = ordersData.length;
+            const validOrders = ordersData.filter(o => o.status !== 'ملغى');
+            const totalRevenue = validOrders.reduce((sum, o) => sum + (Number(o.totalSAR) || 0), 0);
+            const pendingCount = ordersData.filter(o => o.status === 'قيد المراجعة').length;
+            const completedCount = ordersData.filter(o => o.status === 'مكتمل').length;
+
+            document.getElementById('stat-total-orders').textContent = totalOrders;
+            document.getElementById('stat-total-revenue').textContent = `${totalRevenue.toLocaleString('en-US')} SAR`;
+            document.getElementById('stat-pending-orders').textContent = pendingCount;
+            document.getElementById('stat-completed-orders').textContent = completedCount;
+        }
+
+        window.renderAdminOrders = function() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            const q = document.getElementById('admin-order-search').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('admin-status-filter').value;
+
+            const filtered = ordersData.filter(order => {
+                const matchStatus = statusFilter === 'all' || order.status === statusFilter;
+                const matchQuery = !q ||
+                    (order.orderNumber && order.orderNumber.toLowerCase().includes(q)) ||
+                    (order.customerName && order.customerName.toLowerCase().includes(q)) ||
+                    (order.customerPhone && order.customerPhone.toLowerCase().includes(q));
+                return matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-12 text-center text-slate-500">
+                            <i class="fa-solid fa-inbox text-3xl text-slate-300 block mb-2"></i>
+                            <span class="font-bold">لا توجد طلبات مسجلة تطابق البحث حالياً</span>
+                            <p class="text-xs mt-1">عند قيام أي عميل بإتمام طلب في المتجر سيظهر هنا فوراً.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((order, idx) => {
+                const statusBadge = order.status === 'مكتمل'
+                    ? 'bg-emerald-50 text-couba-emerald border-emerald-200'
+                    : order.status === 'ملغى'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                const itemsSummary = (order.items || []).map(i => `<div class="text-xs text-slate-700">• ${i.name} <span class="font-num font-bold text-couba-emerald">(×${i.qty})</span></div>`).join('');
+                const cleanPhone = (order.customerPhone || '').replace(/[^0-9]/g, '');
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 align-top">
+                            <span class="font-num font-black text-couba-navy block">#${order.orderNumber}</span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">${order.dateString || ''}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-extrabold text-couba-navy">${order.customerName}</div>
+                            <div class="text-xs text-slate-500 font-num mt-0.5" dir="ltr">${order.customerPhone}</div>
+                            <div class="text-[11px] text-slate-400 font-num">${order.customerEmail}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top max-w-xs space-y-1">
+                            ${itemsSummary}
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <span class="font-num font-black text-couba-emerald block">${Number(order.totalSAR).toLocaleString('en-US')} SAR</span>
+                            <span class="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md inline-block mt-1">${order.paymentMethod || 'مدى'}</span>
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <select onchange="changeOrderStatus('${order.docId || ''}', '${order.orderNumber}', this.value)" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border ${statusBadge} outline-none cursor-pointer">
+                                <option value="قيد المراجعة" ${order.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+                                <option value="مكتمل" ${order.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+                                <option value="ملغى" ${order.status === 'ملغى' ? 'selected' : ''}>ملغى</option>
+                            </select>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <a href="https://wa.me/${cleanPhone}?text=${encodeURIComponent(`مرحباً ${order.customerName}، بخصوص طلبك رقم #${order.orderNumber} من كوبا للمحاسبة...`)}" target="_blank" class="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-500 text-emerald-600 hover:text-white flex items-center justify-center transition" title="مراسلة العميل واتساب">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </a>
+                                <button onclick="deleteOrderRecord('${order.docId || ''}', '${order.orderNumber}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center transition cursor-pointer" title="حذف الطلب">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.changeOrderStatus = async function(docId, orderNumber, newStatus) {
+            if (db && currentUser && docId) {
+                try {
+                    const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'couba_orders', docId);
+                    await updateDoc(orderRef, { status: newStatus });
+                    showToast(`تم تحديث حالة الطلب #${orderNumber} إلى "${newStatus}"`);
+                    return;
+                } catch (err) {
+                    console.error("Update status failed:", err);
+                }
+            }
+            const target = ordersData.find(o => o.orderNumber === orderNumber);
+            if (target) {
+                target.status = newStatus;
+                updateAdminStats();
+                renderAdminOrders();
+                showToast(`تم تحديث حالة الطلب #${orderNumber} إلى "${newStatus}"`);
+            }
+        };
+
+        window.deleteOrderRecord = async function(docId, orderNumber) {
+            if (db && currentUser && docId) {
+                try {
+                    const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'couba_orders', docId);
+                    await deleteDoc(orderRef);
+                    showToast(`تم حذف الطلب #${orderNumber}`);
+                    return;
+                } catch (err) {
+                    console.error("Delete order failed:", err);
+                }
+            }
+            ordersData = ordersData.filter(o => o.orderNumber !== orderNumber);
+            updateAdminStats();
+            renderAdminOrders();
+            showToast(`تم حذف الطلب #${orderNumber}`);
+        };
+
+        // تصدير الطلبات إلى ملف Excel CSV متوافق مع العربية
+        window.exportOrdersToCSV = function() {
+            if (ordersData.length === 0) {
+                showToast('لا توجد طلبات لتصديرها حالياً');
+                return;
+            }
+
+            const headers = ['رقم الطلب', 'التاريخ', 'اسم العميل', 'رقم الجوال', 'البريد الإلكتروني', 'المنتجات', 'المبلغ الإجمالي (SAR)', 'طريقة الدفع', 'حالة الطلب'];
+            const rows = ordersData.map(o => [
+                o.orderNumber,
+                o.dateString || '',
+                `"${(o.customerName || '').replace(/"/g, '""')}"`,
+                `"${o.customerPhone || ''}"`,
+                o.customerEmail || '',
+                `"${(o.items || []).map(i => `${i.name} (×${i.qty})`).join(' + ')}"`,
+                o.totalSAR,
+                o.paymentMethod || '',
+                o.status || ''
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Couba_Orders_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف Excel (CSV) للطلبات بنجاح!');
+        };
+
+        // 10. إدارة المنتجات داخل لوحة المسؤول
+        window.renderAdminProducts = function() {
+            const tbody = document.getElementById('admin-products-tbody');
+            tbody.innerHTML = productsData.map(prod => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-extrabold text-couba-navy">${prod.name}</td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${prod.badge}</td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="edit-price-${prod.id}" value="${prod.priceSAR}" class="w-24 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-num font-bold">
+                            <span class="text-xs text-slate-400">SAR</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="saveProductPrice(${prod.id})" class="px-3 py-1.5 rounded-lg bg-couba-emerald hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
+                                حفظ السعر
+                            </button>
+                            <button onclick="deleteStoreProduct(${prod.id})" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center transition cursor-pointer" title="إخفاء/حذف المنتج">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.saveProductPrice = async function(prodId) {
+            const input = document.getElementById(`edit-price-${prodId}`);
+            const newPrice = Number(input.value);
+            if (!newPrice || newPrice <= 0) return;
+
+            const prod = productsData.find(p => p.id === prodId);
+            if (!prod) return;
+            prod.priceSAR = newPrice;
+
+            if (db && currentUser) {
+                try {
+                    const prodRef = doc(db, 'artifacts', appId, 'public', 'data', 'couba_products', String(prodId));
+                    await setDoc(prodRef, { ...prod, priceSAR: newPrice }, { merge: true });
+                } catch (err) {
+                    console.error("Save price error:", err);
+                }
+            }
+            renderProducts();
+            showToast(`تم تحديث سعر "${prod.name}" إلى ${newPrice} SAR`);
+        };
+
+        window.deleteStoreProduct = async function(prodId) {
+            if (db && currentUser) {
+                try {
+                    const prodRef = doc(db, 'artifacts', appId, 'public', 'data', 'couba_products', String(prodId));
+                    await setDoc(prodRef, { id: prodId, deleted: true }, { merge: true });
+                } catch (err) {
+                    console.error("Delete product error:", err);
+                }
+            }
+            productsData = productsData.filter(p => p.id !== prodId);
+            renderProducts();
+            renderAdminProducts();
+            showToast('تمت إزالة المنتج من المتجر');
+        };
+
+        window.handleAddNewProduct = async function(e) {
+            e.preventDefault();
+            const newId = Date.now();
+            const newProd = {
+                id: newId,
+                name: document.getElementById('new-prod-name').value.trim(),
+                category: document.getElementById('new-prod-category').value,
+                badge: document.getElementById('new-prod-badge').value.trim(),
+                badgeColor: "bg-emerald-50 text-couba-emerald border-emerald-200",
+                priceSAR: Number(document.getElementById('new-prod-price').value),
+                oldPriceSAR: Number(document.getElementById('new-prod-old-price').value),
+                rating: 5.0,
+                reviews: 1,
+                icon: "fa-file-excel",
+                gradient: "from-slate-900 via-emerald-950 to-slate-800",
+                accentColor: "text-emerald-400",
+                shortDesc: document.getElementById('new-prod-desc').value.trim(),
+                fullDesc: document.getElementById('new-prod-desc').value.trim(),
+                features: [
+                    document.getElementById('new-prod-desc').value.trim(),
+                    "جاهز للتحميل والاستخدام الفوري مع دعم فني مجاني"
+                ],
+                requirements: "Microsoft Excel 2016 أو أحدث / متصفح حديث",
+                fileFormat: document.getElementById('new-prod-format').value.trim()
+            };
+
+            if (db && currentUser) {
+                try {
+                    const prodRef = doc(db, 'artifacts', appId, 'public', 'data', 'couba_products', String(newId));
+                    await setDoc(prodRef, newProd);
+                } catch (err) {
+                    console.error("Add product cloud error:", err);
+                    productsData.push(newProd);
+                }
+            } else {
+                productsData.push(newProd);
+            }
+
+            document.getElementById('add-product-form').reset();
+            renderProducts();
+            renderAdminProducts();
+            showToast('تمت إضافة المنتج الجديد ونشره في المتجر!');
+        };
+
+        // 11. أدوات مساعدة عامة
+        window.toggleFaq = function(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        };
+
+        window.toggleMobileNav = function() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        };
+
+        window.openConsultationModal = function() {
+            const modal = document.getElementById('consultation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeConsultationModal = function() {
+            const modal = document.getElementById('consultation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.submitConsultation = function(e) {
+            e.preventDefault();
+            closeConsultationModal();
+            showToast('تم استلام طلبك بنجاح! سيتواصل معك مستشار كوبا قريباً.');
+        };
+
+        let toastTimer;
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        };
+
+        // التشغيل الأولي عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            initCloudStorage();
+        });
+    </script>
+</body>
+</html>
