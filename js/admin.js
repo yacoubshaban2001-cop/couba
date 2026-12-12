@@ -6,8 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginError = document.getElementById('login-error');
 
     // بيانات دخول مؤقتة للتجربة المحلية (سنستبدلها بـ Firebase Auth في الخطوة التالية)
-    const TEMP_ADMIN_EMAIL = "admin@couba.com";
-    const TEMP_ADMIN_PASS = "123456";
+    const TEMP_ADMIN_EMAIL = "yacoubshaban2001@gmail.com";
+    const TEMP_ADMIN_PASS = "Yacoub2001@#$";
 
     // التحقق هل المسؤول مسجل دخول مسبقاً في هذه الجلسة
     if (sessionStorage.getItem('couba_admin_logged') === 'true') {
