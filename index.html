@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couba | حلول برمجية ومحاسبية متكاملة</title>
+    <!-- ربط ملف التنسيق الخارجي -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Couba <span>كوبا</span></h1>
+            <nav>
+                <a href="index.html">الرئيسية</a>
+                <a href="#products">المنتجات والخدمات</a>
+                <!-- رابط مخفي أو صغير لدخول المسؤول -->
+                <a href="admin.html" class="admin-link">دخول الإدارة</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي (Hero Section) -->
+    <section class="hero">
+        <div class="container">
+            <h2>برامج محاسبية وشيتات إكسيل احترافية لتطوير أعمالك</h2>
+            <p>حلول عملية مصممة خصيصاً للمحاسبين وأصحاب الشركات لرفع الكفاءة وتوفير الوقت.</p>
+            <a href="#products" class="btn-primary">تصفح المنتجات الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم عرض المنتجات (Portfolio Section) -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h3>منتجاتنا وخدماتنا</h3>
+
+            <!-- أزرار الفلترة حسب التصنيف -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">الكل</button>
+                <button class="filter-btn" data-category="accounting">برامج محاسبية</button>
+                <button class="filter-btn" data-category="excel">شيتات إكسيل</button>
+                <button class="filter-btn" data-category="tools">برامج خدمية</button>
+            </div>
+
+            <!-- شبكة عرض البطاقات (Cards Grid) -->
+            <div class="products-grid" id="products-container">
+                
+                <!-- بطاقة منتج 1 (مثال) -->
+                <div class="product-card" data-category="accounting">
+                    <img src="https://via.placeholder.com/400x220?text=Couba+Accounting" alt="برنامج كوبا المحاسبي">
+                    <div class="card-body">
+                        <span class="badge">برنامج محاسبي</span>
+                        <h4>نظام كوبا للإدارة المحاسبية المتكاملة</h4>
+                        <p>إدارة الحسابات العامة، شجرة الحسابات، القيود اليومية، والتقارير المالية بواجهة سهلة.</p>
+                        <!-- نمرر رقم المنتج في الرابط لفتح صفحته الخاصة -->
+                        <a href="product.html?id=1" class="btn-secondary">عرض التفاصيل والطلب</a>
+                    </div>
+                </div>
+
+                <!-- بطاقة منتج 2 (مثال) -->
+                <div class="product-card" data-category="excel">
+                    <img src="https://via.placeholder.com/400x220?text=Excel+Contracting" alt="شيت مستخلصات المقاولات">
+                    <div class="card-body">
+                        <span class="badge">شيت إكسيل</span>
+                        <h4>شيت مستخلصات المقاولين وحساب التكاليف</h4>
+                        <p>أتمتة كاملة لمستخلصات المقاولين والخصومات والتأمينات بدقة عالية.</p>
+                        <a href="product.html?id=2" class="btn-secondary">عرض التفاصيل والطلب</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 - Couba للبرامج المحاسبية</p>
+        </div>
+    </footer>
+
+    <!-- ربط ملف الجافاسكريبت -->
+<script src="js/products-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

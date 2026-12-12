@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المسؤول | Couba</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Couba <span>لوحة الإدارة</span></h1>
+            <nav>
+                <a href="index.html">عرض الموقع</a>
+                <a href="#" id="logout-btn" style="display: none; color: #f87171;">تسجيل الخروج</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- شاشة تسجيل دخول المسؤول -->
+    <section id="login-section" class="container login-wrapper">
+        <div class="login-card">
+            <h2>تسجيل دخول المسؤول</h2>
+            <p>أدخل بيانات الإدارة لمتابعة طلبات العملاء</p>
+            
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-email">البريد الإلكتروني</label>
+                    <input type="email" id="admin-email" required placeholder="admin@couba.com" dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label for="admin-pass">كلمة المرور</label>
+                    <input type="password" id="admin-pass" required placeholder="••••••••" dir="ltr">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">دخول</button>
+                <p id="login-error" style="color: #dc2626; margin-top: 10px; font-size: 0.9rem; display: none;">بيانات الدخول غير صحيحة!</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- لوحة إدارة الطلبات (تظهر بعد تسجيل الدخول فقط) -->
+    <main id="dashboard-section" class="container dashboard-wrapper" style="display: none;">
+        
+        <div class="dashboard-header">
+            <div>
+                <h2>طلبات العملاء الواردة</h2>
+                <p>اضغط على أيقونة الواتساب أو الإيميل للتواصل الفوري وإتمام عملية البيع</p>
+            </div>
+            <div class="stats-box">
+                <span>إجمالي الطلبات: <strong id="total-orders">0</strong></span>
+            </div>
+        </div>
+
+        <!-- جدول عرض الطلبات -->
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>اسم العميل</th>
+                        <th>المنتج المطلوب</th>
+                        <th>ملاحظات العميل</th>
+                        <th>حالة الطلب</th>
+                        <th>التواصل السريع</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody">
+                    <!-- ستتم تعبئة الصفوف تلقائياً عبر الجافاسكريبت -->
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- مكتبات Firebase (Compat) أولاً ثم الإعدادات ثم ملف الإدارة -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

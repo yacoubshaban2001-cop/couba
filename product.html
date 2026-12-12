@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | Couba</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">Couba <span>كوبا</span></h1>
+            <nav>
+                <a href="index.html">العودة للرئيسية</a>
+                <a href="#order-form-section" class="btn-nav-order">اطلب الآن</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة الهبوط -->
+    <main class="container landing-page" id="product-details">
+        
+        <!-- رأس الصفحة وعنوان المنتج -->
+        <div class="landing-header">
+            <span class="badge" id="p-category">التصنيف</span>
+            <h2 id="p-title">جاري تحميل اسم المنتج...</h2>
+            <p id="p-short-desc"></p>
+        </div>
+
+        <!-- شبكة العرض: التفاصيل والوسائط يميناً + نموذج الطلب يساراً -->
+        <div class="landing-grid">
+            
+            <!-- العمود الأيمن: الصور والفيديو والمميزات -->
+            <div class="landing-media">
+                <img id="p-main-img" src="" alt="صورة المنتج" class="main-preview-img">
+
+                <!-- معرض الصور المصغرة -->
+                <div class="gallery-grid" id="p-gallery"></div>
+
+                <!-- قسم الفيديو التوضيحي -->
+                <div class="video-box" id="video-container">
+                    <h3>فيديو شرح وتجربة النظام</h3>
+                    <div class="video-wrapper">
+                        <iframe id="p-video" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- الوصف والمميزات -->
+                <div class="details-box">
+                    <h3>وصف المنتج</h3>
+                    <p id="p-full-desc"></p>
+
+                    <h3>أهم المميزات</h3>
+                    <ul id="p-features" class="features-list"></ul>
+                </div>
+            </div>
+
+            <!-- العمود الأيسر: نموذج طلب المنتج (Lead Form) -->
+            <aside class="order-sidebar" id="order-form-section">
+                <div class="order-card">
+                    <h3>اطلب الحصول على المنتج</h3>
+                    <p class="order-sub">سجل بياناتك وسنتواصل معك عبر الواتساب لإتمام التفعيل والتسليم فوراً.</p>
+
+                    <form id="lead-form">
+                        <div class="form-group">
+                            <label for="client-name">الاسم بالكامل *</label>
+                            <input type="text" id="client-name" required placeholder="مثال: أحمد محمود">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-whatsapp">رقم الواتساب (مع مفتاح الدولة) *</label>
+                            <input type="tel" id="client-whatsapp" required placeholder="مثال: 966500000000" dir="ltr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-email">البريد الإلكتروني (اختياري)</label>
+                            <input type="email" id="client-email" placeholder="example@mail.com" dir="ltr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-notes">ملاحظات أو استفسار إضافي</label>
+                            <textarea id="client-notes" rows="3" placeholder="هل لديك تعديل خاص أو استفسار؟"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">إرسال الطلب الآن</button>
+                    </form>
+
+                    <!-- رسالة تأكيد تظهر بعد الإرسال -->
+                    <div id="order-success" class="success-message" style="display: none;">
+                        <h4>تم استلام طلبك بنجاح!</h4>
+                        <p>شكراً لك، سيتواصل معك فريق المبيعات عبر الواتساب في أقرب وقت.</p>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 - Couba للبرامج المحاسبية</p>
+        </div>
+    </footer>
+
+    <!-- مكتبات Firebase (Compat) أولاً ثم الإعدادات ثم ملفات المشروع -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
