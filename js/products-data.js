@@ -6,14 +6,13 @@ const productsDatabase = [
         title: "نظام كوبا للإدارة المحاسبية المتكاملة",
         shortDesc: "إدارة الحسابات العامة، شجرة الحسابات، القيود اليومية، والتقارير المالية بواجهة سهلة.",
         fullDesc: "نظام محاسبي متكامل مصمم خصيصاً للشركات والمؤسسات، يدعم تعدد الفروع والمخازن، شجرة حسابات شجرية مرنة، إصدار القيود اليومية، ميزان المراجعة، وقائمة الدخل والمركز المالي بضغطة زر.",
-        mainImage: "https://via.placeholder.com/800x450?text=Couba+Accounting+System",
+        mainImage: "assets/erbcouba.png",
         gallery: [
-            "https://via.placeholder.com/600x350?text=Chart+of+Accounts",
-            "https://via.placeholder.com/600x350?text=Journal+Entries",
-            "https://via.placeholder.com/600x350?text=Financial+Reports"
+            "assets/erbcouba.png",
+            
         ],
         // ضع رابط التضمين (Embed) لأي فيديو من يوتيوب هنا
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        videoUrl: "",// رابط الفيديو
         features: [
             "واجهة عربية سهلة الاستخدام وسريعة الاستجابة.",
             "شجرة حسابات متعددة المستويات غير محدودة.",
