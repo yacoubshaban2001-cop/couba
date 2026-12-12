@@ -24,13 +24,13 @@ const productsDatabase = [
         id: "2",
         category: "excel",
         categoryName: "شيت إكسيل",
-        title: "شيت مستخلصات المقاولين وحساب التكاليف",
-        shortDesc: "أتمتة كاملة لمستخلصات المقاولين والخصومات والتأمينات بدقة عالية.",
-        fullDesc: "شيت إكسيل احترافي مبرمج بالمعادلات والماكرو لإدارة مستخلصات مقاولي الباطن، وحساب نسب الإنجاز، واستقطاعات الضمان والتأمينات والدفعات المقدمة تلقائياً مع طباعة كشف حساب لكل مقاول.",
-        mainImage: "https://via.placeholder.com/800x450?text=Excel+Contracting+Sheet",
+        title: "شيت الدورة المححاسبية باليومية الامريكية كاملة بكل التقارير",
+        shortDesc: "عمل كل قيود اليومية واتخراج القوائم الماليية.",
+        fullDesc: "شيت إكسيل احترافي مبرمج بالمعادلات والماكرو القيود والعمليات المحاسبية الى استخراج قائمة الدخل والمركز المالي .",
+        mainImage: "assets/accountingsheet.png",
         gallery: [
-            "https://via.placeholder.com/600x350?text=Invoice+Template",
-            "https://via.placeholder.com/600x350?text=Contractor+Statement"
+            "",
+            ""
         ],
         videoUrl: "", // إذا لم يكن هناك فيديو اتركه فارغاً وسيختفي قسم الفيديو تلقائياً
         features: [
