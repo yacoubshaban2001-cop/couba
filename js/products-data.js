@@ -29,8 +29,7 @@ const productsDatabase = [
         fullDesc: "شيت إكسيل احترافي مبرمج بالمعادلات والماكرو القيود والعمليات المحاسبية الى استخراج قائمة الدخل والمركز المالي .",
         mainImage: "assets/accountingsheet.png",
         gallery: [
-            "",
-            ""
+            "assets/accountingsheet.png",
         ],
         videoUrl: "", // إذا لم يكن هناك فيديو اتركه فارغاً وسيختفي قسم الفيديو تلقائياً
         features: [
