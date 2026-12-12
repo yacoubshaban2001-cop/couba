@@ -6,9 +6,9 @@ const productsDatabase = [
         title: "نظام كوبا للإدارة المحاسبية المتكاملة",
         shortDesc: "إدارة الحسابات العامة، شجرة الحسابات، القيود اليومية، والتقارير المالية بواجهة سهلة.",
         fullDesc: "نظام محاسبي متكامل مصمم خصيصاً للشركات والمؤسسات، يدعم تعدد الفروع والمخازن، شجرة حسابات شجرية مرنة، إصدار القيود اليومية، ميزان المراجعة، وقائمة الدخل والمركز المالي بضغطة زر.",
-        mainImage: "assets/erbcouba.png",
+        mainImage: "assets/images/erbcouba.png",
         gallery: [
-            "assets/erbcouba.png",
+            "assets/images/erbcouba.png",
             
         ],
         // ضع رابط التضمين (Embed) لأي فيديو من يوتيوب هنا
