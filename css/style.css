@@ -707,3 +707,55 @@ footer {
 .btn-delete:hover {
     background-color: #fecaca;
 }
+/* تنسيق أزرار ملف PDF في صفحة المنتج */
+#pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.btn-pdf-open,
+.btn-pdf-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.btn-pdf-open {
+    background-color: #0b5ed7;
+    color: #ffffff;
+    border: 1px solid #0b5ed7;
+}
+
+.btn-pdf-open:hover {
+    background-color: #094db1;
+    border-color: #094db1;
+}
+
+.btn-pdf-preview {
+    background-color: #ffffff;
+    color: #0b5ed7;
+    border: 1.5px solid #0b5ed7;
+}
+
+.btn-pdf-preview:hover {
+    background-color: #f0f6ff;
+}
+
+@media (max-width: 576px) {
+    #pdf-actions .btn-pdf-open,
+    #pdf-actions .btn-pdf-preview {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
