@@ -12,6 +12,7 @@ const productsDatabase = [
             
         ],
         // ضع رابط التضمين (Embed) لأي فيديو من يوتيوب هنا
+        pdfUrl: "assets/rakish.pdf",
         videoUrl: "",
         features: [
             "واجهة عربية سهلة الاستخدام وسريعة الاستجابة.",
@@ -39,5 +40,5 @@ const productsDatabase = [
             "يعمل على جميع إصدارات أوفيس بدون تعقيد."
         ]
     }
-    <a href="assets/rakish.pdf" target="_blank" rel="noopener noreferrer">عرض ملف التعريف (PDF)</a>
+    
 ];
