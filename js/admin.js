@@ -5,50 +5,110 @@ document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logout-btn');
     const loginError = document.getElementById('login-error');
 
-    // بيانات دخول مؤقتة للتجربة المحلية (سنستبدلها بـ Firebase Auth في الخطوة التالية)
-    const TEMP_ADMIN_EMAIL = "yacoubshaban2001@gmail.com";
-    const TEMP_ADMIN_PASS = "Yacoub2001@#$";
-
-    // التحقق هل المسؤول مسجل دخول مسبقاً في هذه الجلسة
-    if (sessionStorage.getItem('couba_admin_logged') === 'true') {
-        showDashboard();
+    if (typeof firebase === 'undefined' || !firebase.auth) {
+        if (loginError) {
+            loginError.textContent = 'تعذر تحميل خدمة المصادقة (Firebase Auth).';
+            loginError.style.display = 'block';
+        }
+        return;
     }
 
-    // معالجة تسجيل الدخول
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('admin-email').value.trim();
-        const pass = document.getElementById('admin-pass').value.trim();
+    const auth = firebase.auth();
 
-        if (email === TEMP_ADMIN_EMAIL && pass === TEMP_ADMIN_PASS) {
-            sessionStorage.setItem('couba_admin_logged', 'true');
+    function showDashboard() {
+        if (loginSection) loginSection.style.display = 'none';
+        if (dashboardSection) dashboardSection.style.display = 'block';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+        if (loginError) {
             loginError.style.display = 'none';
+        }
+        loadOrders();
+    }
+
+    function showLogin() {
+        if (dashboardSection) dashboardSection.style.display = 'none';
+        if (loginSection) loginSection.style.display = 'block';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+
+    function mapAuthError(error) {
+        switch (error && error.code) {
+            case 'auth/invalid-email':
+                return 'صيغة البريد الإلكتروني غير صحيحة.';
+            case 'auth/user-not-found':
+            case 'auth/wrong-password':
+            case 'auth/invalid-credential':
+                return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+            case 'auth/too-many-requests':
+                return 'تمت محاولة تسجيل الدخول عدة مرات؛ يرجى المحاولة لاحقاً.';
+            case 'auth/network-request-failed':
+                return 'تعذر الاتصال بالشبكة؛ تحقق من اتصالك بالإنترنت.';
+            default:
+                return 'بيانات الدخول غير صحيحة.';
+        }
+    }
+
+    // متابعة حالة تسجيل الدخول من Firebase Auth
+    auth.onAuthStateChanged((user) => {
+        if (user) {
             showDashboard();
         } else {
-            loginError.style.display = 'block';
+            showLogin();
         }
     });
 
-    // تسجيل الخروج
-    logoutBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        sessionStorage.removeItem('couba_admin_logged');
-        location.reload();
-    });
+    // معالجة تسجيل الدخول
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-pass').value;
 
-    function showDashboard() {
-        loginSection.style.display = 'none';
-        dashboardSection.style.display = 'block';
-        logoutBtn.style.display = 'inline-block';
-        loadOrders();
+            if (!email || !pass) {
+                if (loginError) {
+                    loginError.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة المرور.';
+                    loginError.style.display = 'block';
+                }
+                return;
+            }
+
+            if (loginError) {
+                loginError.style.display = 'none';
+            }
+
+            try {
+                await auth.signInWithEmailAndPassword(email, pass);
+            } catch (error) {
+                if (loginError) {
+                    loginError.textContent = mapAuthError(error);
+                    loginError.style.display = 'block';
+                }
+            }
+        });
+    }
+
+    // تسجيل الخروج
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await auth.signOut();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        });
     }
 
     // تحميل وعرض الطلبات في الجدول
     function loadOrders() {
         const orders = JSON.parse(localStorage.getItem('couba_orders')) || [];
         const tbody = document.getElementById('orders-tbody');
-        document.getElementById('total-orders').textContent = orders.length;
+        const totalOrdersEl = document.getElementById('total-orders');
+        if (totalOrdersEl) {
+            totalOrdersEl.textContent = orders.length;
+        }
 
+        if (!tbody) return;
         tbody.innerHTML = '';
 
         if (orders.length === 0) {
@@ -61,8 +121,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const originalIndex = orders.length - 1 - reversedIndex;
 
             // تنظيف رقم الواتساب (إزالة أي مسافات أو علامة +)
-            const cleanPhone = order.whatsapp.replace(/[^0-9]/g, '');
-            
+            const cleanPhone = String(order.whatsapp || '').replace(/[^0-9]/g, '');
+
             // تجهيز رسالة واتساب احترافية باسم العميل والمنتج
             const waMessage = encodeURIComponent(
                 `السلام عليكم أستاذ ${order.clientName}،\nمعك إدارة Couba للبرامج المحاسبية بخصوص طلبك لـ (${order.productTitle}). كيف يمكننا مساعدتك لإتمام التفعيل؟`
@@ -71,8 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // تجهيز رابط الإيميل
             const emailSubject = encodeURIComponent(`بخصوص طلبك: ${order.productTitle} - Couba`);
-            const emailLink = order.email 
-                ? `<a href="mailto:${order.email}?subject=${emailSubject}" class="btn-email">إيميل</a>` 
+            const emailLink = order.email
+                ? `<a href="mailto:${order.email}?subject=${emailSubject}" class="btn-email">إيميل</a>`
                 : '';
 
             const tr = document.createElement('tr');
