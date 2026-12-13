@@ -39,4 +39,5 @@ const productsDatabase = [
             "يعمل على جميع إصدارات أوفيس بدون تعقيد."
         ]
     }
+    <a href="assets/rakish.pdf" target="_blank" rel="noopener noreferrer">عرض ملف التعريف (PDF)</a>
 ];
