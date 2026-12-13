@@ -8,11 +8,10 @@ const productsDatabase = [
         fullDesc: "نظام محاسبي متكامل مصمم خصيصاً للشركات والمؤسسات، يدعم تعدد الفروع والمخازن، شجرة حسابات شجرية مرنة، إصدار القيود اليومية، ميزان المراجعة، وقائمة الدخل والمركز المالي بضغطة زر.",
         mainImage: "assets/erbcouba.png",
         gallery: [
-            "assets/erbcouba.png",
-            
+            "assets/erbcouba.png"
         ],
-        // ضع رابط التضمين (Embed) لأي فيديو من يوتيوب هنا
         pdfUrl: "assets/rakish.pdf",
+        // ضع رابط التضمين (Embed) لأي فيديو من يوتيوب هنا
         videoUrl: "",
         features: [
             "واجهة عربية سهلة الاستخدام وسريعة الاستجابة.",
@@ -30,7 +29,7 @@ const productsDatabase = [
         fullDesc: "شيت إكسيل احترافي مبرمج بالمعادلات والماكرو القيود والعمليات المحاسبية الى استخراج قائمة الدخل والمركز المالي .",
         mainImage: "assets/accountingsheet.png",
         gallery: [
-            "assets/accountingsheet.png",
+            "assets/accountingsheet.png"
         ],
         videoUrl: "", // إذا لم يكن هناك فيديو اتركه فارغاً وسيختفي قسم الفيديو تلقائياً
         features: [
@@ -40,5 +39,4 @@ const productsDatabase = [
             "يعمل على جميع إصدارات أوفيس بدون تعقيد."
         ]
     }
-    
 ];
