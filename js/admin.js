@@ -5,12 +5,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logout-btn');
     const loginError = document.getElementById('login-error');
 
+    const firebaseConfig = {
+        apiKey: "AIzaSyCIQHvo-k7y9TEw3H50sYc0bZPhSNarE60",
+        authDomain: "couba-store.firebaseapp.com",
+        projectId: "couba-store",
+        storageBucket: "couba-store.firebasestorage.app",
+        messagingSenderId: "747817791064",
+        appId: "1:747817791064:web:ec7292b0c12f39eaeae42d"
+    };
+
     if (typeof firebase === 'undefined' || !firebase.auth) {
         if (loginError) {
             loginError.textContent = 'تعذر تحميل خدمة المصادقة (Firebase Auth).';
             loginError.style.display = 'block';
         }
         return;
+    }
+
+    // تهيئة Firebase مرة واحدة فقط إذا لم تكن مهيأة مسبقاً في admin.html
+    if (!firebase.apps || firebase.apps.length === 0) {
+        firebase.initializeApp(firebaseConfig);
     }
 
     const auth = firebase.auth();
@@ -39,6 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'auth/wrong-password':
             case 'auth/invalid-credential':
                 return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+            case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
+            case 'auth/invalid-api-key':
+                return 'مفتاح Firebase API غير صالح؛ راجع إعدادات المشروع أو قيود Google Cloud.';
             case 'auth/too-many-requests':
                 return 'تمت محاولة تسجيل الدخول عدة مرات؛ يرجى المحاولة لاحقاً.';
             case 'auth/network-request-failed':
