@@ -5,27 +5,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logout-btn');
     const loginError = document.getElementById('login-error');
 
-    if (typeof firebase === 'undefined' || !firebase.auth) {
+    if (typeof firebase === 'undefined' || !firebase.auth || !firebase.firestore) {
         if (loginError) {
-            loginError.textContent = 'تعذر تحميل خدمة المصادقة (Firebase Auth).';
+            loginError.textContent = 'تعذر تحميل خدمات Firebase (Auth / Firestore).';
             loginError.style.display = 'block';
         }
         return;
     }
 
     const auth = firebase.auth();
+    const db = firebase.firestore();
+    let unsubscribeOrders = null;
 
     function showDashboard() {
         if (loginSection) loginSection.style.display = 'none';
         if (dashboardSection) dashboardSection.style.display = 'block';
         if (logoutBtn) logoutBtn.style.display = 'inline-block';
-        if (loginError) {
-            loginError.style.display = 'none';
-        }
-        loadOrders();
+        if (loginError) loginError.style.display = 'none';
+        subscribeToOrders();
     }
 
     function showLogin() {
+        if (unsubscribeOrders) {
+            unsubscribeOrders();
+            unsubscribeOrders = null;
+        }
         if (dashboardSection) dashboardSection.style.display = 'none';
         if (loginSection) loginSection.style.display = 'block';
         if (logoutBtn) logoutBtn.style.display = 'none';
@@ -39,9 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'auth/wrong-password':
             case 'auth/invalid-credential':
                 return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
-            case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
-            case 'auth/invalid-api-key':
-                return 'مفتاح Firebase API غير صالح؛ راجع إعدادات المشروع أو قيود Google Cloud.';
             case 'auth/too-many-requests':
                 return 'تمت محاولة تسجيل الدخول عدة مرات؛ يرجى المحاولة لاحقاً.';
             case 'auth/network-request-failed':
@@ -51,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // متابعة حالة تسجيل الدخول من Firebase Auth
     auth.onAuthStateChanged((user) => {
         if (user) {
             showDashboard();
@@ -60,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // معالجة تسجيل الدخول
     if (loginForm) {
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -75,9 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            if (loginError) {
-                loginError.style.display = 'none';
-            }
+            if (loginError) loginError.style.display = 'none';
 
             try {
                 await auth.signInWithEmailAndPassword(email, pass);
@@ -90,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // تسجيل الخروج
     if (logoutBtn) {
         logoutBtn.addEventListener('click', async (e) => {
             e.preventDefault();
@@ -102,14 +98,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // تحميل وعرض الطلبات في الجدول
-    function loadOrders() {
-        const orders = JSON.parse(localStorage.getItem('couba_orders')) || [];
+    function subscribeToOrders() {
+        if (unsubscribeOrders) unsubscribeOrders();
+
+        unsubscribeOrders = db.collection('orders')
+            .orderBy('createdAt', 'desc')
+            .onSnapshot((snapshot) => {
+                const orders = [];
+                snapshot.forEach((doc) => {
+                    orders.push({ id: doc.id, ...doc.data() });
+                });
+                renderOrders(orders);
+            }, (error) => {
+                console.error('Firestore snapshot error:', error);
+                const tbody = document.getElementById('orders-tbody');
+                if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#dc2626;">تعذر قراءة الطلبات من Firestore. راجع قواعد الصلاحيات (Rules).</td></tr>';
+                }
+            });
+    }
+
+    function renderOrders(orders) {
         const tbody = document.getElementById('orders-tbody');
         const totalOrdersEl = document.getElementById('total-orders');
-        if (totalOrdersEl) {
-            totalOrdersEl.textContent = orders.length;
-        }
+        if (totalOrdersEl) totalOrdersEl.textContent = orders.length;
 
         if (!tbody) return;
         tbody.innerHTML = '';
@@ -119,20 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // عرض أحدث الطلبات أولاً
-        orders.slice().reverse().forEach((order, reversedIndex) => {
-            const originalIndex = orders.length - 1 - reversedIndex;
-
-            // تنظيف رقم الواتساب (إزالة أي مسافات أو علامة +)
+        orders.forEach((order) => {
             const cleanPhone = String(order.whatsapp || '').replace(/[^0-9]/g, '');
-
-            // تجهيز رسالة واتساب احترافية باسم العميل والمنتج
             const waMessage = encodeURIComponent(
                 `السلام عليكم أستاذ ${order.clientName}،\nمعك إدارة Couba للبرامج المحاسبية بخصوص طلبك لـ (${order.productTitle}). كيف يمكننا مساعدتك لإتمام التفعيل؟`
             );
             const whatsappUrl = `https://wa.me/${cleanPhone}?text=${waMessage}`;
 
-            // تجهيز رابط الإيميل
             const emailSubject = encodeURIComponent(`بخصوص طلبك: ${order.productTitle} - Couba`);
             const emailLink = order.email
                 ? `<a href="mailto:${order.email}?subject=${emailSubject}" class="btn-email">إيميل</a>`
@@ -140,12 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${order.date}</td>
-                <td><strong>${order.clientName}</strong><br><small dir="ltr">${order.whatsapp}</small></td>
-                <td>${order.productTitle}</td>
+                <td>${order.date || '-'}</td>
+                <td><strong>${order.clientName || '-'}</strong><br><small dir="ltr">${order.whatsapp || ''}</small></td>
+                <td>${order.productTitle || '-'}</td>
                 <td>${order.notes || '-'}</td>
                 <td>
-                    <select class="status-select" onchange="updateStatus(${originalIndex}, this.value)">
+                    <select class="status-select" onchange="updateStatus('${order.id}', this.value)">
                         <option value="جديد" ${order.status === 'جديد' ? 'selected' : ''}>جديد</option>
                         <option value="تم التواصل" ${order.status === 'تم التواصل' ? 'selected' : ''}>تم التواصل</option>
                         <option value="تم البيع" ${order.status === 'تم البيع' ? 'selected' : ''}>تم البيع ✔</option>
@@ -156,26 +161,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${emailLink}
                 </td>
                 <td>
-                    <button class="btn-delete" onclick="deleteOrder(${originalIndex})">حذف</button>
+                    <button class="btn-delete" onclick="deleteOrder('${order.id}')">حذف</button>
                 </td>
             `;
             tbody.appendChild(tr);
         });
     }
 
-    // جعل دوال التحديث والحذف متاحة للجدول
-    window.updateStatus = function(index, newStatus) {
-        let orders = JSON.parse(localStorage.getItem('couba_orders')) || [];
-        orders[index].status = newStatus;
-        localStorage.setItem('couba_orders', JSON.stringify(orders));
+    window.updateStatus = async function(orderId, newStatus) {
+        try {
+            await db.collection('orders').doc(orderId).update({ status: newStatus });
+        } catch (error) {
+            console.error('Update status error:', error);
+            alert('تعذر تحديث حالة الطلب.');
+        }
     };
 
-    window.deleteOrder = function(index) {
+    window.deleteOrder = async function(orderId) {
         if (confirm('هل أنت متأكد من حذف هذا الطلب؟')) {
-            let orders = JSON.parse(localStorage.getItem('couba_orders')) || [];
-            orders.splice(index, 1);
-            localStorage.setItem('couba_orders', JSON.stringify(orders));
-            loadOrders();
+            try {
+                await db.collection('orders').doc(orderId).delete();
+            } catch (error) {
+                console.error('Delete order error:', error);
+                alert('تعذر حذف الطلب.');
+            }
         }
     };
 });
