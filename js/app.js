@@ -52,11 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const productDetailsPage = document.getElementById('product-details');
 
     if (productDetailsPage && typeof productsDatabase !== 'undefined') {
-        // قراءة رقم المنتج من الرابط (مثال: product.html?id=1)
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get('id');
 
-        // البحث عن المنتج في قاعدة البيانات
         const product = productsDatabase.find(p => p.id === productId);
 
         if (product) {
@@ -66,11 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('p-short-desc').textContent = product.shortDesc;
             document.getElementById('p-full-desc').textContent = product.fullDesc;
 
-            // الصورة الرئيسية
             const mainImg = document.getElementById('p-main-img');
             mainImg.src = product.mainImage;
 
-            // معرض الصور المصغرة (عند الضغط على أي صورة تصبح هي الرئيسية)
             const galleryContainer = document.getElementById('p-gallery');
             product.gallery.forEach(imgUrl => {
                 const img = document.createElement('img');
@@ -81,30 +77,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 galleryContainer.appendChild(img);
             });
 
-            // أزرار فتح ومعاينة ملف PDF الخاص بالمنتج
-            const pdfActions = document.getElementById("pdf-actions");
-const pdfViewerBox = document.getElementById("pdf-viewer-box");
-const pdfFrame = document.getElementById("pdf-frame");
+            const pdfActions = document.getElementById('pdf-actions');
+            const pdfViewerBox = document.getElementById('pdf-viewer-box');
+            const pdfFrame = document.getElementById('pdf-frame');
 
-if (pdfActions && product.pdfUrl) {
-    pdfActions.innerHTML = `
-        <a href="${product.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-pdf-open">فتح ملف PDF</a>
-        <button type="button" id="toggle-pdf-preview" class="btn-pdf-preview">معاينة داخل الصفحة</button>
-    `;
+            if (pdfActions && product.pdfUrl) {
+                pdfActions.innerHTML = `
+                    <a href="${product.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-pdf-open">فتح ملف PDF</a>
+                    <button type="button" id="toggle-pdf-preview" class="btn-pdf-preview">معاينة داخل الصفحة</button>
+                `;
 
-    const toggleBtn = document.getElementById("toggle-pdf-preview");
-    if (toggleBtn && pdfViewerBox && pdfFrame) {
-        toggleBtn.addEventListener("click", () => {
-            const isHidden = pdfViewerBox.style.display === "none";
-            pdfViewerBox.style.display = isHidden ? "block" : "none";
-            toggleBtn.textContent = isHidden ? "إخفاء المعاينة" : "معاينة داخل الصفحة";
-            if (isHidden && !pdfFrame.src.endsWith(product.pdfUrl)) {
-                pdfFrame.src = product.pdfUrl;
+                const toggleBtn = document.getElementById('toggle-pdf-preview');
+                if (toggleBtn && pdfViewerBox && pdfFrame) {
+                    toggleBtn.addEventListener('click', () => {
+                        const isHidden = pdfViewerBox.style.display === 'none';
+                        pdfViewerBox.style.display = isHidden ? 'block' : 'none';
+                        toggleBtn.textContent = isHidden ? 'إخفاء المعاينة' : 'معاينة داخل الصفحة';
+                        if (isHidden && !pdfFrame.src.endsWith(product.pdfUrl)) {
+                            pdfFrame.src = product.pdfUrl;
+                        }
+                    });
+                }
             }
-        });
-    }
-}
-            // الفيديو التوضيحي
+
             const videoContainer = document.getElementById('video-container');
             const videoIframe = document.getElementById('p-video');
             if (videoContainer) {
@@ -115,7 +110,6 @@ if (pdfActions && product.pdfUrl) {
                 }
             }
 
-            // قائمة المميزات
             const featuresList = document.getElementById('p-features');
             product.features.forEach(feat => {
                 const li = document.createElement('li');
@@ -123,31 +117,58 @@ if (pdfActions && product.pdfUrl) {
                 featuresList.appendChild(li);
             });
 
-            // معالجة إرسال نموذج الطلب
+            // معالجة إرسال نموذج الطلب إلى Firestore (مع نسخة احتياطية في localStorage)
             const leadForm = document.getElementById('lead-form');
             if (leadForm) {
-                leadForm.addEventListener('submit', (e) => {
-                    e.preventDefault(); // منع إعادة تحميل الصفحة
+                leadForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = leadForm.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'جاري إرسال الطلب...';
+                    }
 
                     const orderData = {
                         productId: product.id,
                         productTitle: product.title,
-                        clientName: document.getElementById('client-name').value,
-                        whatsapp: document.getElementById('client-whatsapp').value,
-                        email: document.getElementById('client-email').value,
-                        notes: document.getElementById('client-notes').value,
+                        clientName: document.getElementById('client-name').value.trim(),
+                        whatsapp: document.getElementById('client-whatsapp').value.trim(),
+                        email: document.getElementById('client-email').value.trim(),
+                        notes: document.getElementById('client-notes').value.trim(),
                         date: new Date().toLocaleString('ar-EG'),
-                        status: "جديد"
+                        status: 'جديد'
                     };
 
-                    // حفظ مؤقت في المتصفح (سنستبدله بقاعدة بيانات Firebase في المرحلة القادمة)
-                    let existingOrders = JSON.parse(localStorage.getItem('couba_orders')) || [];
-                    existingOrders.push(orderData);
-                    localStorage.setItem('couba_orders', JSON.stringify(existingOrders));
+                    try {
+                        if (typeof firebase !== 'undefined' && firebase.firestore) {
+                            const db = firebase.firestore();
+                            await db.collection('orders').add({
+                                ...orderData,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        } else {
+                            let existingOrders = JSON.parse(localStorage.getItem('couba_orders')) || [];
+                            existingOrders.push(orderData);
+                            localStorage.setItem('couba_orders', JSON.stringify(existingOrders));
+                        }
 
-                    // إخفاء النموذج وإظهار رسالة النجاح
-                    leadForm.style.display = 'none';
-                    document.getElementById('order-success').style.display = 'block';
+                        leadForm.style.display = 'none';
+                        const successEl = document.getElementById('order-success');
+                        if (successEl) successEl.style.display = 'block';
+                    } catch (err) {
+                        console.error('Firestore order error:', err);
+                        // حفظ احتياطي محلي في حال انقطاع الشبكة
+                        let existingOrders = JSON.parse(localStorage.getItem('couba_orders')) || [];
+                        existingOrders.push(orderData);
+                        localStorage.setItem('couba_orders', JSON.stringify(existingOrders));
+
+                        alert('تم حفظ الطلب محلياً، لكن تعذر إرساله للسحابة حالياً. تحقق من الاتصال أو قواعد Firestore.');
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'إرسال الطلب';
+                        }
+                    }
                 });
             }
 
